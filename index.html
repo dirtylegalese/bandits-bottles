@@ -87,7 +87,7 @@ section{position:absolute;inset:0;overflow:hidden}
 #shelf button{flex:0 0 var(--w);height:100%;border:0;background:none;padding:0;scroll-snap-align:start;display:flex;align-items:flex-end;justify-content:center;transition:visibility 0s}
 #shelf button>svg{height:calc(var(--k)*385);width:auto;flex:none;transform:scale(.5) translateX(16%);transform-origin:50% 97%;overflow:visible}
 #shelf .on>svg{transform:none}#shelf .gone{visibility:hidden}#shelf button:focus-visible{outline:0}#shelf .on:focus-visible>svg,#shelf:focus-visible .on>svg{filter:drop-shadow(0 0 4px var(--white))}
-.on .bd{animation:jive .5s steps(6) infinite alternate;transform-origin:100px 424px}@keyframes jive{from{transform:skewX(-1.600deg) scaleY(.99)}to{transform:skewX(1.600deg) scaleY(1.012)}}
+.spot .bd,.pug .bd{animation:jive .5s steps(6) infinite alternate;transform-origin:100px 424px}@keyframes jive{from{transform:skewX(-1.600deg) scaleY(.99)}to{transform:skewX(1.600deg) scaleY(1.012)}}
 .eyes{display:none}.on .eyes{display:block}
 .plank{position:relative;z-index:5;flex:none;min-height:46px;display:grid;place-items:center;padding:9px 12px 11px;background:url(art/plank.webp) center/max(100%,900px) 100%}
 #say2{width:100%;font-size:18px}
@@ -156,20 +156,27 @@ fieldset{border:0;margin:16px 0 0;padding:0}legend{font:400 22px/1.1 var(--big);
 .sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:12px 0 4px;font:400 17px/1.3 var(--type)}.sum span{font-size:32px}
 #bill{padding-bottom:14px}#bill h2{font:400 32px/1 var(--big);text-align:center}#bill .act{margin:10px 0 0}
 /* The Main Event */
-#fight{overflow-y:auto}#fight>*{flex:none}
+#fmain{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}#fmain>*{flex:none}#fight .told{min-height:74px;display:grid;place-items:center}
 .hall{flex:1 0 clamp(180px,calc(34*var(--vh)),620px)!important;position:relative;overflow:hidden;container-type:size;background:url(art/arena.webp) 50% 100%/cover;box-shadow:0 4px 0 var(--ink)}
 .pug{--h:min(84cqh,66cqw);position:absolute;bottom:4cqh;height:var(--h);aspect-ratio:540/560;border:0;background:none;padding:0}.pug i{position:absolute;inset:0}.pug>span{position:absolute;left:18.52%;top:8.93%;height:78.57%;aspect-ratio:200/440}.pug>span>svg{display:block;width:100%;height:100%;overflow:visible}
 #pugA{right:calc(50% - var(--h)*.25)}#pugB{left:calc(50% - var(--h)*.25)}#pugB i{transform:scaleX(-1)}#pugB>span{left:auto;right:18.52%}
-#stars{position:absolute;left:0;top:0;width:60px;height:62px;background:url(art/star.webp) center/contain;opacity:0;pointer-events:none}
+#bits{position:absolute;inset:0;pointer-events:none;z-index:4}#bits i{position:absolute;left:calc(var(--z)/-2);top:calc(var(--z)/-2);width:var(--z);height:var(--z);background:center/contain no-repeat}
+.hp{position:absolute;z-index:2;top:max(6px,2cqh);left:10px;width:min(38cqw,330px);aspect-ratio:400/68;background:url(art/meter.webp) 0 0/200% 100%}.hp i{position:absolute;inset:0;background:url(art/meter.webp) 100% 0/200% 100%;clip-path:inset(0 calc(100% - var(--hp,1)*96%) 0 0);transition:clip-path .4s steps(5)}#hpB{left:auto;right:10px;transform:scaleX(-1)}
+#count{position:absolute;z-index:5;left:50%;top:0;transform:translate(-50%,0);font:400 clamp(30px,17cqh,76px)/1.15 var(--big);color:var(--white);text-shadow:-2px -2px 0 #14120f,2px -2px 0 #14120f,-2px 2px 0 #14120f,2px 2px 0 #14120f,0 5px 0 #14120f}
+#ump{position:absolute;z-index:3;left:50%;bottom:-2px;height:min(50cqh,60cqw);aspect-ratio:600/560;margin-left:calc(min(50cqh,60cqw)*-.536);background-size:600% 100%;transform:translateY(104%);transition:transform .32s steps(4);pointer-events:none}#ump[data-on="1"]{transform:none}
 .slip{width:min(100% - 16px,680px);margin:9px auto 10px!important;padding:14px clamp(14px,4vw,30px) 14px!important}
 .names{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center}.names button{border:0;background:none;padding:0;min-height:46px;font:400 min(19px,4.900vw)/1.08 var(--big);overflow-wrap:anywhere}.names button small{display:block;font:400 14px/1.3 var(--type);text-decoration:underline;margin-top:3px}.names>b{font:400 24px/1 var(--big)}
+.names button small{color:inherit}.names button{padding:4px 0!important;text-wrap:balance}.names button small{display:table;margin:2px auto 0;padding:5px 13px 3px;min-height:24px}.names .won small,.names .bet small{background:url(art/ring.webp) center/100% 100% no-repeat;text-decoration:none}
+#verdict{text-align:center;padding:4px 4px 12px;margin-bottom:10px;border-bottom:2px solid var(--ink)}#verdict h3{font:400 min(27px,6.900vw)/1.08 var(--big);text-wrap:balance;overflow-wrap:anywhere}#verdict p{font:400 17px/1.35 var(--type);margin-top:8px;text-wrap:pretty}#verdict .at{font:400 21px/1.2 var(--big)}
+#ask4{font:400 17px/1.3 var(--type);text-align:center;margin-top:10px;text-wrap:balance}#acts .btn{flex:1 1 0;min-width:0;font-size:min(20px,4.700vw);padding-inline:12px}#also{display:grid;grid-template-columns:1fr 1fr;gap:8px}#also button{border:0;background:none;min-height:46px;padding:8px 4px;font:400 16px/1.2 var(--type);text-decoration:underline;text-underline-offset:3px}
+#tally{font:400 15px/1.35 var(--type);text-align:center;text-wrap:balance}#tally:empty{display:none}
+#card{border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}#card fieldset{margin-top:4px}#short{font-weight:700}
 .tape{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px;border-top:2px solid var(--ink)}.tape td,.tape th{border-bottom:1px dashed #1a1815aa;padding:8px 2px 5px;text-align:center;font:400 min(18px,4.600vw)/1.15 var(--type)}.tape th{font:700 min(13px,3.5vw)/1.2 Jost;letter-spacing:.04em;text-transform:uppercase;width:27%}
-.tape td{background:none center/100% 100% no-repeat}.tape td.hid{color:#0000}.tape td.won{background-image:url(art/ring.webp);font-weight:400}
-#fight .act{grid-template-columns:1fr 1fr;margin-top:12px}#fight .act .btn{font-size:min(20px,4.700vw);padding-inline:12px}
+.tape td b{display:inline-block;font-weight:400;padding:7px 15px 4px;background:none center/100% 100% no-repeat}.tape td small{margin-top:0}.tape td small{display:block;font:400 min(14px,3.700vw)/1.2 var(--type);margin-top:2px}.tape td.hid,.tape td.hid *{color:#0000}.tape .known td{font-size:min(16px,4.200vw);overflow-wrap:anywhere}.tape td.won b{background-image:url(art/ring.webp)}
 #picker{padding:16px clamp(14px,5vw,28px) 12px;display:flex;flex-direction:column;overflow:hidden;height:calc(86*var(--vh))}#picker .hits{overflow-y:auto;flex:1}#picker input{flex:none}#picker h2{font-size:28px;padding:0 48px}#picker input{width:100%;height:52px;margin:12px 0 6px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:#fffa;font:400 17px/1.2 var(--type);padding:6px 10px 0}
 #picker .hits button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:50px;align-items:center;border:0;border-bottom:1px dashed #1a1815aa;background:none;text-align:start;font:400 17px/1.15 var(--big);padding:8px 0}.hits button span{flex:none}.hits button b{font-weight:400;overflow-wrap:anywhere}
-@media(min-width:900px){#fight .act .btn{font-size:21px}}
-@media(max-height:480px) and (min-width:560px){#haul,#fight{display:grid;grid-template:auto minmax(110px,1fr) auto auto/minmax(0,1fr) minmax(0,1.15fr)}.top,#haul nav,#fight nav{grid-column:1/3}.top{min-height:44px;padding-block:2px}.top .horn{top:1px;width:40px;height:40px}.scene,.hall{grid-area:2/1}.told{grid-area:3/1}#haul main{grid-area:2/2;padding:8px 8px 14px}.pour{grid-area:3/2}#ask .pour{padding-block:4px}.slip{grid-area:2/2/4/3;align-self:start}.tape td{font-size:min(17px,2.2vw)}.tape th{font-size:min(13px,1.8vw)}.names button{font-size:min(18px,2.4vw)}#say3,#say4{font-size:min(17px,2.5vw)}#haul nav,#fight nav{grid-row:4}#pack{min-height:48px;padding-block:6px 9px}}
+@media(min-width:900px) and (min-height:481px){#fight{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1.45fr) minmax(420px,1fr)}#fight .top,#fight nav{grid-column:1/3}#fight nav{grid-row:4}#fmain{display:contents}.slip:before{display:none}.slip{outline:4px double #1a18158c;outline-offset:-12px}.hall{grid-area:2/1}#fight .told{grid-area:3/1}#say4{font-size:25px}.slip{grid-area:2/2;overflow-y:auto;margin-block:12px!important}#fight .pour{grid-area:3/2;padding-inline:14px}#acts .btn{font-size:20px}}
+@media(max-height:480px) and (min-width:560px){#haul,#fight{display:grid;grid-template:auto minmax(110px,1fr) auto auto/minmax(0,1fr) minmax(0,1.15fr)}.top,#haul nav,#fight nav{grid-column:1/3}.top{min-height:44px;padding-block:2px}.top .horn{top:1px;width:40px;height:40px}.scene,.hall{grid-area:2/1}.told{grid-area:3/1}#haul main{grid-area:2/2;padding:8px 8px 14px}.pour{grid-area:3/2}#ask .pour{padding-block:4px}#fmain{display:contents}.slip:before{display:none}.slip{outline:4px double #1a18158c;outline-offset:-12px}.slip{grid-area:2/2;overflow-y:auto;margin-block:6px!important}#fight .told{min-height:40px;padding-block:9px 6px}#fight .pour{padding:4px 8px 6px}#acts .btn{font-size:min(18px,2.4vw);min-height:48px;padding-block:6px 9px}#verdict h3{font-size:min(24px,3vw)}.tape td{font-size:min(17px,2.2vw)}.tape th{font-size:min(13px,1.8vw)}.names button{font-size:min(18px,2.4vw)}#say3,#say4{font-size:min(17px,2.5vw)}#haul nav,#fight nav{grid-row:4}#pack{min-height:48px;padding-block:6px 9px}}
 
 /* one bottle, center stage */
 dialog{width:min(100%,560px);max-width:none;max-height:95%;margin:auto auto 0;border:0;border-radius:4px 4px 0 0;background:url(art/paper.webp) center top/100% auto var(--paper);color:var(--ink);padding:0;overflow:hidden;box-shadow:0 0 50px #000}dialog[open]{display:flex;flex-direction:column}
@@ -227,9 +234,9 @@ nav{flex-wrap:wrap}nav button{min-width:max-content}
 <section id="bed" aria-label="The back of the truck" hidden>
  <div class="truck" id="truck">
   <div class="show"><div class="bar"><button id="back" class="back" aria-label="Back to the road"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 10l7 7"/></svg></button><button class="horn"></button><img src="art/wordmark.webp" width="700" height="152" alt="Bandit’s Bottles"></div>
-   <div class="boards" id="boards"><div class="act0 back"><div data-sp="idle-back" data-n="12" class="idle"></div><div data-sp="grab-back" data-n="10" class="grab" hidden></div></div>
+   <div class="boards" id="boards"><div class="act0 back"><div data-sp="idle-back" data-n="12" class="idle"></div><div data-sp="grab-back" data-n="13" class="grab" hidden></div></div>
     <div id="shelf" tabindex="0" aria-label="Bottles on the tailgate"></div>
-    <div class="act0 front"><div data-sp="idle-front" data-n="12" class="idle"></div><div data-sp="grab-front" data-n="10" class="grab" hidden></div></div></div></div>
+    <div class="act0 front"><div data-sp="idle-front" data-n="12" class="idle"></div><div data-sp="grab-front" data-n="13" class="grab" hidden></div></div></div></div>
   <div class="plank"><p class="sing" id="say2" aria-live="polite"></p></div>
   <div class="card"><button class="arr" id="prev" aria-label="Previous bottle"></button><div class="tie"><button id="tag">Unloading the truck…</button></div><button class="arr" id="next" aria-label="Next bottle"></button><span class="fine" id="when"></span></div>
   <div class="crates" id="crates" role="group" aria-label="Crates"></div>
@@ -248,11 +255,12 @@ nav{flex-wrap:wrap}nav button{min-width:max-content}
  <p class="tiny">Bandit packs the highest-rated bottles that fit the money. Only bottles with enough reviews to rank, and never two from the same family. A mix gets a bourbon, a rye and a Scotch when there’s room.</p></div></main>
  <div class="pour"><button class="btn" id="pack">Load it up</button></div><nav class="nav"></nav></section>
 
-<section id="fight" aria-label="The main event" hidden><div class="top"><button class="back" data-go="truck" aria-label="Back to the truck"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 10l7 7"/></svg></button><h2>The Main Event</h2><button class="horn"></button></div>
- <div class="hall on" id="hall"><button class="pug" id="pugA"><i data-sp="boxer" data-n="13"></i><span></span></button><button class="pug" id="pugB"><i data-sp="boxer" data-n="13"></i><span></span></button><div id="stars"></div></div>
+<section id="fight" aria-label="The main event" hidden><div class="top"><button class="back" data-go="truck" aria-label="Back to the truck"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 10l7 7"/></svg></button><h2>The Main Event</h2><button class="horn"></button></div><main id="fmain">
+ <div class="hall on" id="hall"><div class="hp" id="hpA"><i></i></div><b id="count"></b><div class="hp" id="hpB"><i></i></div><button class="pug" id="pugA"><i data-sp="boxer" data-n="22"></i><span></span></button><button class="pug" id="pugB"><i data-sp="boxer" data-n="22"></i><span></span></button><div id="ump" data-sp="ref" data-n="6" data-pose="up"></div><div id="bits"></div></div>
  <div class="told"><p class="sing" id="say4" aria-live="polite"></p></div>
- <div class="sheet slip"><div class="names"><button id="nmA"></button><b>vs</b><button id="nmB"></button></div><table class="tape"><tbody id="tape"></tbody></table>
- <div class="act"><button class="btn" id="ding">Ring the bell</button><button class="btn green" id="fresh">New fighters</button></div></div><nav class="nav"></nav></section>
+ <div class="sheet slip" id="slip"><div id="verdict" hidden></div><div class="names"><button id="nmA"></button><b>vs</b><button id="nmB"></button></div><p id="ask4">Who ya got? Pick a side and the bell rings.</p><div id="also"></div><p id="tally"></p><table class="tape"><tbody id="tape"></tbody></table>
+ <div id="card"><fieldset><legend>Who gets in the ring?</legend><div class="ch" id="f-weight"></div></fieldset><fieldset><legend>What kind?</legend><div class="ch" id="f-kind"></div></fieldset><p class="tiny" id="short" role="status" hidden></p></div>
+ <p class="tiny">Three rounds: rating, price and value. Win more rounds, win the fight. The winner stays in for the next challenger, and yer list fights till one’s left.</p></div></main><div class="pour" id="acts"></div><nav class="nav"></nav></section>
 
 <section id="ask" aria-label="Custom: pick what you want" hidden><main><div class="sheet"><div class="host"><img src="art/mug.webp" width="330" height="330" alt=""><h2>What’ll it be?</h2></div>
  <fieldset><legend>I want to taste</legend><div class="ch" id="c-flavors"></div></fieldset>
@@ -353,14 +361,18 @@ const SP=[...document.querySelectorAll('[data-sp]')].map(e=>{const n=+e.dataset.
 const cell=(o,f)=>o.e.style.backgroundPositionX=f/(o.n-1)*100+'%';
 {const c=$('gr'),g=c.getContext('2d'),d=g.createImageData(360,360);for(let i=0;i<d.data.length;i+=4){const v=Math.random();d.data[i]=v<.5?14:255;d.data[i+1]=v<.5?13:250;d.data[i+2]=v<.5?11:236;d.data[i+3]=Math.abs(v-.5)*46}g.putImageData(d,0,0)}
 const BL={bandit:10,'idle-back':11,'idle-front':11};let tick=0,act=-1;const DUST=[...document.querySelectorAll('#film i')],SCR=document.querySelector('#film b'),rnd=(a,b)=>a+Math.random()*(b-a);
-// where his hand is in each frame of the grab, and how big the bottle has grown. Same numbers as GRAB in toon/art/bandit.py
-const HANDS=[0,0,0,0,[48,306,.2,-34],[132,240,.46,-20],[232,215,.82,-7],[284,262,1.1,6]];
+// how he handles a bottle, frame by frame: where its neck is, its size, lean and squash. Same numbers as GRAB in toon/art/bandit.py,
+// where the hand is drawn, so his fingers stay wrapped round the neck the whole way
+const HANDS=[0,0,0,0,0,0,[72,300,.3,-26,1],[134,232,.48,-20,1],[206,160,.72,-6,1],[284,98,.98,9,1],[318,92,1.05,8,1],[307,139,1,0,.95],[307,115,1,0,1.028]],END=HANDS.length;
+const hang=([x,y,z,r,q])=>{const a=r*Math.PI/180,R=305*z*q;return`translate(${((x-307-R*Math.sin(a))*K).toFixed(1)}px,${((y-428.5+R*Math.cos(a))*K).toFixed(1)}px) rotate(${r}deg) scale(${z*(2-q)},${z*q})`};
+let loose=false;const slack=()=>{const s=$('shelf'),w=s.firstElementChild?.offsetWidth;return!list.length||!!w&&Math.abs(s.scrollLeft-at*w)>w*.07};
 const step=()=>{tick++;let f=tick%12;const wink=(tick/12|0)%4==3;// he blinks every fourth bounce, not every one
 
- for(const o of SP)if(o.e.dataset.sp=='boxer'){const p=o.e.parentNode.dataset.pose;if(o.e.offsetParent)cell(o,p=='win'?8+tick%4:{wind:4,punch:5,ko:12}[p]??(tick+(o.e.parentNode.id=='pugB'?2:0)>>1)%4)}else if(o.e.classList.contains('grab')?act>=0:o.e.offsetParent)cell(o,o.e.classList.contains('grab')?Math.min(9,act):!wink&&f==BL[o.e.dataset.sp]?f-1:f%o.n);
- if(act>=0){const s=$('shelf').children[at]?.firstElementChild,k=K;if(s){const h=HANDS[act];s.style.opacity=act<4?0:1;
-   s.style.transform=h?`translate(${(h[0]-307)*k}px,${(h[1]+133*h[2]-440)*k}px) rotate(${h[3]}deg) scale(${h[2]})`:act==8?'scale(1.1,.9)':act==9?'scale(.97,1.035)':''}
-  if(act==7)band.hit('pop');if(++act>10){act=-1;if(s)s.style.transform=s.style.opacity='';swap(false)}}
+ for(const o of SP)if(o.e.dataset.sp=='boxer'){const p=o.e.parentNode.dataset.pose;if(o.e.offsetParent)cell(o,p=='win'?8+tick%4:p=='spin'?14+tick%4:p=='dizzy'?18+(tick>>2)%2:{wind:4,punch:5,ko:12,upper:13,hurt:20,duck:21}[p]??(tick+(o.e.parentNode.id=='pugB'?2:0)>>1)%4)}else if(o.e.id=='ump'){if(o.e.offsetParent)cell(o,{up:0,down:2,win:4}[o.e.dataset.pose]+(tick>>1)%2)}else if(o.e.classList.contains('grab')?act>=0||loose:o.e.offsetParent)cell(o,o.e.classList.contains('grab')?Math.min(END-1,Math.max(0,act)):!wink&&f==BL[o.e.dataset.sp]?f-1:f%o.n);
+ const s=$('bed').hidden?null:$('shelf').children[at]?.firstElementChild;
+ if(act>=0){if(s){const h=HANDS[act];s.style.opacity=h?1:0;s.style.transform=h?hang(h):''}
+  if(act==11)band.hit('pop');if(++act>=END){act=-1;if(s)s.style.opacity='';swap(false)}}
+ else if(!$('bed').hidden){const l=slack();if(l!=loose){loose=l;swap(l)}if(s){const g=!wink&&f==11?10:f;s.style.transform=l?'':`rotate(${(1.3*Math.sin((g/12-.1)*2*Math.PI)).toFixed(2)}deg)`}}
  const w=document.querySelectorAll('.on .wake'),b=tick%43>40?3:tick%3;for(const e of w){const m=e.closest('[data-mood]')?.dataset.mood;e.setAttribute('x',-120*(m=='mad'?4:m=='ko'?5:b))};
  // the print: grain jumps, the lamp flickers, a speck of dust now and then, and the film never sits quite still in the gate
  $('gr').style.transform=`translate(${rnd(-50,50)|0}px,${rnd(-50,50)|0}px)`;$('lamp').style.opacity=rnd(0,.022).toFixed(3);
@@ -368,12 +380,12 @@ const step=()=>{tick++;let f=tick%12;const wink=(tick/12|0)%4==3;// he blinks ev
  if(tick%90==0)SCR.style.left=rnd(8,92)+'%';SCR.style.opacity=tick%90<34&&Math.random()<.75?rnd(.1,.4):0;
  if(tick%2)for(const x of['road','bed'])if(!$(x).hidden)$(x).style.translate=`${rnd(-.5,.5).toFixed(2)}px ${rnd(-.6,.6).toFixed(2)}px`};
 // fetch every strip up front, so the first grab, punch and load don't blink
-addEventListener('load',()=>{for(const n of['idle-back','idle-front','grab-back','grab-front','bottles','face','truck-in','crates','plank','wood','paper','load','boxer','arena','star','ring','strike'])new Image().src=`art/${n}.webp`});
+addEventListener('load',()=>{for(const n of['idle-back','idle-front','grab-back','grab-front','bottles','face','truck-in','crates','plank','wood','paper','load','boxer','arena','star','ref','meter','coin','ring','strike'])new Image().src=`art/${n}.webp`});
 let clock=0;const run=n=>{if(n-clock>81){clock=n;step()}requestAnimationFrame(run)};
 for(const o of SP)cell(o,0);if(!calm.matches)requestAnimationFrame(run);
 const swap=on=>{for(const e of document.querySelectorAll('.idle'))e.hidden=on;for(const e of document.querySelectorAll('.grab'))e.hidden=!on};
 // he goes into the coat, comes out with a small bottle, and it's full size by the time it hits the tailgate
-const grab=()=>{for(const e of $('shelf').querySelectorAll('button>svg'))e.style.transform=e.style.opacity='';const s=$('shelf').children[at]?.firstElementChild;if(calm.matches)return;if(!s){act=-1;return swap(false)}if(act<0)band.hit('whistle');act=act>0&&act<4?act:0;s.style.opacity=0;swap(true);for(const o of SP)if(o.e.classList.contains('grab'))cell(o,act)};
+const grab=()=>{for(const e of $('shelf').querySelectorAll('button>svg'))e.style.transform=e.style.opacity='';const s=$('shelf').children[at]?.firstElementChild;if(calm.matches)return;if(!s){act=-1;return swap(false)}if(act<0)band.hit('whistle');act=act>0&&act<6?act:1;loose=false;s.style.opacity=0;swap(true);for(const o of SP)if(o.e.classList.contains('grab'))cell(o,act)};
 let K=.5;const fit=()=>{const e=$('boards'),W=e.clientWidth,H=e.clientHeight;if(!W)return;K=Math.min(H/600,W/668,1.3);const left=(W-668*K)/2-(W>668*K+60?40*K:0),spot=left+577*K,w=170*K,S=e.style;S.setProperty('--k',K+'px');S.setProperty('--left',left+'px');S.setProperty('--w',w+'px');S.setProperty('--pl',spot-w/2+'px');S.setProperty('--pr',Math.max(0,W-spot-w/2)+'px');$('shelf').scrollLeft=at*w};
 addEventListener('resize',()=>fit());
 // follow the bouncing ball
@@ -550,6 +562,8 @@ const band=(()=>{let c,bus,on=false,timer,step=0,at=0;const E=60/172/2,hz=m=>440
   thud:t=>{const g=env(t,1,.2);osc('sine',210,t,.2,g).frequency.exponentialRampToValueAtTime(55,t+.16);noise(t,.8,.07,900)},
   bell:t=>{for(const x of[0,.2])for(const[f,v]of[[1180,.3],[2370,.16],[3260,.08]])osc('sine',f,t+x,1,env(t+x,v,.95))},
   honk:t=>{const g=env(t,.4,.62,.03),o=osc('sawtooth',170,t,.65,g);o.frequency.linearRampToValueAtTime(430,t+.16);o.frequency.setValueAtTime(430,t+.34);o.frequency.linearRampToValueAtTime(210,t+.6)},
+  whoosh:t=>{const s=c.createBufferSource(),b=c.createBiquadFilter();s.buffer=hiss;b.type='bandpass';b.Q.value=1.4;b.frequency.setValueAtTime(500,t);b.frequency.exponentialRampToValueAtTime(2600,t+.12);b.frequency.exponentialRampToValueAtTime(600,t+.26);s.connect(b);b.connect(env(t,.8,.24,.05));s.start(t);s.stop(t+.35)},
+  coins:t=>{for(const[x,f]of[[0,2093],[.07,2637],[.13,2349],[.21,3136]])osc('triangle',f,t+x,.16,env(t+x,.2,.15,.002))},
   knock:t=>{noise(t,.7,.05,1100);noise(t+.09,.5,.05,1300)},
   tada:t=>[60,64,67,72].forEach((m,i)=>{wah(m+12,t+(i<3?i*.09:.3),i<3?.1:.5);key(m,t+.3,.2,.5)})};
  const paint=()=>document.querySelectorAll('.horn').forEach(e=>{e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',on?'Quiet the band':'Strike up the band');e.title=on?'Quiet the band':'Strike up the band'});
@@ -595,28 +609,91 @@ $('pack').onclick=async()=>{if(!B.length)return;const me=++trip;let L=load6(used
 const squash=e=>calm.matches||e.animate([{transform:'none'},{transform:'scale(1.03,.93)'},{transform:'scale(.98,1.04)'},{transform:'none'}],{duration:260});
 $('bill').onclick=e=>{const b=e.target.closest('[data-id]');if(b)open(B.find(x=>x.id==b.dataset.id))};
 
-// ---- the main event: two bottles, three rounds
-let duel=[null,null],bout=0;const PUG=['A','B'],pose=(i,p,m)=>{const e=$('pug'+PUG[i]);e.dataset.pose=p;if(m!=null)e.dataset.mood=m;if(calm.matches)cell(SP.find(o=>o.e==e.querySelector('i')),{guard:0,win:8,ko:12}[p]??0)};
-const RD=[['Rating',b=>Math.round(b.r*10)/10,b=>b.r.toFixed(1),1,'Round one! Who do folks like?'],['Price',b=>-b.p,b=>usd(b.p),0,'Round two! Who’s easy on the wallet?'],['Value',b=>Math.round(w(b)*10)/10,b=>w(b)>=2?'Standout':w(b)>=1?'Good':w(b)>-1?'Fair':'Pricey',1,'Round three! Who’s worth the dough?']];
-const corner=()=>{bout++;for(const i of[0,1]){const b=duel[i];$('pug'+PUG[i]).querySelector('span').innerHTML=bottle(b);$('pug'+PUG[i]).setAttribute('aria-label',b.n);$('nm'+PUG[i]).innerHTML=`${esc(b.n)}<small>Swap</small>`;pose(i,'guard','mad');$('pug'+PUG[i]).getAnimations({subtree:true}).forEach(a=>a.cancel())}
- const pt=b=>` ${w(b)<0?'−':'+'}${Math.abs(w(b)).toFixed(1)}`;$('tape').innerHTML=RD.map((r,i)=>{const[a,b]=duel.map(r[2]),x=i==2&&a==b;return`<tr><td class="hid">${a+(x?pt(duel[0]):'')}</td><th scope="row">${r[0]}</th><td class="hid">${b+(x?pt(duel[1]):'')}</td></tr>`}).join('');$('ding').textContent='Ring the bell';$('ding').disabled=false;sing('say4','In both corners: trouble.')};
-const draw=()=>{const R=rated().filter(b=>b.p<160),a=R[Math.random()*R.length|0],L=R.filter(b=>b.k==a.k&&b!=a&&clan(b)!=clan(a)&&Math.abs(b.p-a.p)<a.p*.3);duel=[a,L.length?L[Math.random()*L.length|0]:R.find(b=>b!=a)];corner()};
-const hitThe=(i)=>{if(calm.matches)return;const s=i?-1:1,e=$('pug'+PUG[i]),d=e.clientHeight;e.animate([{transform:'none'},{transform:`translateX(${-s*d*.16}px) rotate(${-s*17}deg) scale(.94,1.05)`,offset:.25},{transform:`translateX(${-s*d*.1}px) rotate(${s*7}deg)`,offset:.6},{transform:'none'}],{duration:520});
- const h=$('hall').getBoundingClientRect(),q=e.getBoundingClientRect();$('stars').animate([0,1,2,3,4].map(k=>({transform:`translate(${q.left-h.left+q.width*(i?.36:.42)+(k-2)*12}px,${q.top-h.top+q.height*.12-k*7}px) rotate(${k*50}deg) scale(${[.3,1.1,.9,.7,.2][k]})`,opacity:k<4?1:0})),{duration:480})};
-$('ding').onclick=async()=>{const me=++bout;$('ding').disabled=true;$('fight').scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});for(const t of $('tape').querySelectorAll('td'))t.className='hid';for(const i of[0,1]){pose(i,'guard','mad');$('pug'+PUG[i]).getAnimations().forEach(a=>a.cancel())}const win=[0,0];
- for(let r=0;r<3;r++){const[,val,,,cry]=RD[r],a=val(duel[0]),b=val(duel[1]),k=a==b?-1:a>b?0:1,T=$('tape').rows[r].querySelectorAll('td');band.hit('bell');sing('say4',cry);await nap(1500);if(me!=bout)return;
-  for(const i of k<0?[0,1]:[k])pose(i,'wind');await nap(260);if(me!=bout)return;for(const i of k<0?[0,1]:[k])pose(i,'punch');
-  if(k<0){hitThe(0);hitThe(1)}else{hitThe(1-k);win[k]++}band.hit('thud');T.forEach((t,i)=>t.className=i==k?'won':'');await nap(300);if(me!=bout)return;pose(0,'guard');pose(1,'guard');await nap(620);if(me!=bout)return}
- const k=win[0]==win[1]?-1:win[0]>win[1]?0:1,nm=k<0?'':duel[k].n;
- if(k>=0){pose(k,'win','');pose(1-k,'ko','ko');const s=k?1:-1;$('pug'+PUG[1-k]).animate([{transform:'none'},{transform:`translateY(-12%) rotate(${-s*20}deg)`,offset:.3},{transform:`translate(${-s*4}%,13%) rotate(${-s*82}deg)`,offset:.8},{transform:`translate(${-s*4}%,11%) rotate(${-s*76}deg)`,offset:.9},{transform:`translate(${-s*4}%,13%) rotate(${-s*80}deg)`}],{duration:calm.matches?1:700,fill:'forwards'});band.hit('fall');band.hit('tada',.6)}
- sing('say4',k<0?'It’s a draw! Buy ’em both.':win[k]==3?`Knockout! ${nm} wins every round.`:`${nm} wins it, ${['','one round','two rounds'][win[k]]} to ${win[1-k]?'one':'none'}.`);$('ding').textContent='Run it back';$('ding').disabled=false};
-$('fresh').onclick=()=>{band.hit('boing');draw()};
+// ---- the main event: two bottles, three rounds, and the winner stays on for the next challenger
+const R1=x=>Math.round(x*10)/10,sgn=x=>(R1(x)<0?'−':'+')+Math.abs(x).toFixed(1),some=(n,a)=>`${n} ${a}${n==1?'':'s'}`;
+// each round: what is compared, how big a gap counts as a haymaker, how the numbers read, and what flies when it lands
+const RD=[{n:'Rating',v:b=>R1(b.r),full:12,big:b=>b.r.toFixed(1),sm:b=>some(b.c,'review'),cry:'Round one! Who do folks like?',fly:'star'},
+ {n:'Price',v:b=>-b.p,full:0,big:b=>usd(b.p),sm:b=>cheap(b)[0],cry:'Round two! Who’s easy on the wallet?',fly:'coin'},
+ {n:'Value',v:b=>R1(w(b)),full:5,big:b=>w(b)>=2?'Standout':w(b)>=1?'Good':w(b)>-1?'Fair':'Pricey',sm:b=>sgn(w(b))+' points',cry:'Round three! Who’s worth the dough?',fly:'star'}];
+const WT={'':['Any price',0,1e9,'In both corners: trouble.'],feather:['Under $25',0,25,'Featherweights! Cheap and quick.'],middle:['$25 to $50',25,50,'Middleweights! The honest ones.'],heavy:['$50 to $100',50,100,'Heavyweights! Mind the furniture.'],super:['$100 up',100,1e9,'Super heavies! Hide yer wallet.'],mine:['My list',0,1e9,'Yer own list! Last one standin’ wins.']},KD=[['','Any kind'],['Bourbon','Bourbon'],['Rye','Rye'],['Scotch','Scotch']];
+let duel=[null,null],bout=0,phase='',weight='',kindOf='',champ=null,out=new Set(),bet=null,fast=false,hurry;
+const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},stow=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let calls=store('banditCalls',{n:0,r:0}),record=store('banditRecord',null);
+const PUG=['A','B'],pug=i=>$('pug'+PUG[i]),POSE={guard:0,wind:4,punch:5,win:8,ko:12,upper:13,spin:14,dizzy:18,hurt:20,duck:21};
+const pose=(i,p,m)=>{const e=pug(i);e.dataset.pose=p;if(m!=null)e.dataset.mood=m;if(calm.matches)cell(SP.find(o=>o.e==e.querySelector('i')),POSE[p])};
+const beat=ms=>fast||calm.matches?Promise.resolve():new Promise(r=>{const t=setTimeout(r,ms);hurry=()=>{clearTimeout(t);r()}});
+const say=t=>fast||sing('say4',t),bang=(n,d)=>fast||band.hit(n,d);
+const life=[1,1],drain=(i,x)=>{life[i]=x;$('hp'+PUG[i]).style.setProperty('--hp',x)};
+const card=t=>{const e=$('count');e.textContent=t;if(t&&!calm.matches&&!fast)e.animate([{transform:'translate(-50%,0) scale(.3) rotate(-14deg)'},{transform:'translate(-50%,0) scale(1.25) rotate(5deg)',offset:.4},{transform:'translate(-50%,0)'}],{duration:260,easing:'steps(4)'})};
+const pool=()=>{const[,lo,hi]=WT[weight],on=champ??null,k=kindOf||(on&&weight!='mine'?on.k:'');return rated().filter(b=>b!=on&&!out.has(b.id)&&(weight!='mine'||mine.has(b.id))&&(!k||b.k==k)&&(weight?b.p>=lo&&b.p<hi:true)&&(weight=='mine'||!on||clan(b)!=clan(on)))};
+const any=L=>L[Math.random()*L.length|0];
+// what the buttons under the ring say depends on where the fight has got to
+const rise=()=>{for(const e of[$('fmain'),$('slip')])e.scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})};
+const rail=()=>{const had=$('acts').contains(document.activeElement),W=phase=='after'?champ:null,two=(a,b)=>`<button data-a="${a[0]}">${a[1]}</button><button data-a="${b[0]}">${b[1]}</button>`,btn=(c,a,t)=>`<button class="btn${c}" data-a="${a}">${t}</button>`;
+ $('acts').innerHTML=phase=='fight'?btn(' green','skip','Skip to the finish'):phase=='after'?(pool().length?btn('','next','Next victim'):'')+btn(' green','fresh','New fighters'):btn('',0,'Back lefty')+btn('',1,'Back righty');
+ $('also').innerHTML=phase=='fight'?'':W?two(['keep',mine.has(W.id)?'It’s on my list':'Add it to my list'],['see','See the bottle']):two(['ring','Just ring the bell'],['fresh','New fighters']);$('ask4').hidden=phase!='before';
+ if(had)$('acts').querySelector('button').focus({preventScroll:true});
+ const L=[];if(champ&&champ.run)L.push(`${champ.n} has won ${champ.run==1?'one fight':champ.run+' straight'}.`);if(champ&&weight=='mine'&&pool().length)L.push(`${pool().length} left on yer list.`);if(calls.n)L.push(`You’ve called ${calls.r} of ${calls.n}.`);if(record&&record.run>2&&!(champ&&champ.id==record.id&&champ.run>=record.run))L.push(`House record: ${record.n}, ${record.run} straight.`);$('tally').textContent=L.join(' ')};
+const tang=b=>{const f=T.bottles[b.id]?.f||{},L=[];for(const k in f)if(!L.includes(f[k][0]))L.push(f[k][0]);return L.slice(0,3).join(', ')};
+const tape=()=>{const hide=phase=='after'?'':' class="hid"',row=(n,a,c)=>`<tr class="known"><td>${a}</td><th scope="row">${n}</th><td>${c}</td></tr>`,[a,b]=duel,t=[tang(a),tang(b)];
+ $('tape').innerHTML=RD.map(r=>`<tr><td${hide}><b>${r.big(a)}</b><small>${esc(r.sm(a))}</small></td><th scope="row">${r.n}</th><td${hide}><b>${r.big(b)}</b><small>${esc(r.sm(b))}</small></td></tr>`).join('')+row('Proof',a.pf||'Not listed',b.pf||'Not listed')+(a.k!=b.k?row('Kind',a.k,b.k):'')+(t[0]||t[1]?row('Tastes like',esc(t[0]||'No notes yet'),esc(t[1]||'No notes yet')):'')};
+const tab=(i,t,c='')=>{const e=$('nm'+PUG[i]);e.innerHTML=`${esc(duel[i].n)}<small>${t}</small>`;e.className=c};
+const corner=()=>{bout++;phase='before';bet=null;fast=false;$('verdict').hidden=true;$('ump').dataset.on='';card('');
+ for(const i of[0,1]){const b=duel[i];pug(i).querySelector('span').innerHTML=bottle(b);pug(i).setAttribute('aria-label',`Swap ${b.n}`);tab(i,'Swap');pose(i,'guard','mad');pug(i).getAnimations({subtree:true}).forEach(a=>a.cancel());drain(i,1)}
+ tape();rail()};
+const draw=()=>{champ=null;out.clear();const L=pool();if(L.length<2){sing('say4',weight=='mine'?'Put two rated bottles on yer list first.':'Nobody that size on the truck.');return false}
+ const a=any(L),near=L.filter(b=>b!=a&&(weight=='mine'||b.k==a.k&&clan(b)!=clan(a)&&(weight||Math.abs(b.p-a.p)<a.p*.3)));duel=[a,any(near.length?near:L.filter(b=>b!=a))];corner();sing('say4',WT[weight][3]);return true};
+const next=()=>{let L=pool();if(!L.length)return;const i=duel.indexOf(champ);duel[1-i]=any(L);corner();sing('say4',pick(duel[1-i],['Here comes a fresh one!','Step right up, next victim!','Another mug wants some!']))};
+const burst=(i,kind,n=6)=>{if(calm.matches||fast)return;const h=$('hall').getBoundingClientRect(),q=pug(i).getBoundingClientRect(),x=q.left-h.left+q.width*(i?.62:.38),y=q.top-h.top+q.height*.3,z=h.height/330;
+ for(let k=0;k<n;k++){const e=document.createElement('i'),a=(i?-1:1)*(-1.9+k*.42),v=(70+k%3*34)*z;e.style.cssText=`background-image:url(art/${kind}.webp);--z:${Math.round((kind=='coin'?30:40)*z)}px`;$('bits').append(e);const X=x+Math.cos(a-1.57)*v,Y=y-Math.abs(Math.sin(a))*v*.8-20*z;
+  e.animate([{transform:`translate(${x}px,${y}px) scale(.3)`},{transform:`translate(${(x+X)/2}px,${Y}px) rotate(${k*60}deg)`,offset:.35},{transform:`translate(${X}px,${Y+30*z}px) rotate(${k*90}deg)`,offset:.6},{transform:`translate(${X+(X-x)*.3}px,${y+150*z}px) rotate(${k*160}deg) scale(.8)`}],{duration:760,easing:'steps(9)'}).onfinish=()=>e.remove()}};
+const shove=(i,K,ms)=>{if(calm.matches||fast)return;const s=i?-1:1,d=pug(i).clientHeight;pug(i).animate(K.map(([x,y,r,sx=1,sy=1,offset])=>({transform:`translate(${s*x*d}px,${y*d}px) rotate(${s*r}deg) scale(${sx},${sy})`,...(offset!=null?{offset}:{})})),{duration:ms})};
+const FLY={lean:[[0,0,0],[-.05,0,-7,.97,1.02],[-.05,0,-7,.97,1.02]],lunge:[[0,0,0],[.13,0,9,1.03,.98,.3],[.1,0,6,1,1,.6],[0,0,0]],hop:[[0,0,0,1.06,.92],[.1,-.13,4,.94,1.08,.4],[.06,0,0,1.06,.93,.8],[0,0,0]],knock:[[0,0,0],[-.17,0,-18,.93,1.06,.25],[-.1,0,8,1,1,.6],[0,0,0]],duck:[[0,0,0],[-.05,.1,-6,1.12,.72,.25],[-.05,.1,-6,1.12,.72,.7],[0,0,0]],lift:[[0,0,0],[-.12,-.2,-26,.92,1.1,.3],[-.16,-.04,-12,1,1,.65],[0,0,0,1.05,.93,.85],[0,0,0]]};
+// one side swings. Sometimes the other fella tries first and hits nothing but air
+const swing=async(k,how,me,fly)=>{const o=1-k,live=()=>me==bout&&!$('fight').hidden;
+ if(how=='miss'){pose(o,'wind');shove(o,FLY.lean,300);await beat(300);if(!live())return;pose(o,'punch');pose(k,'duck');shove(o,FLY.lunge,520);shove(k,FLY.duck,520);bang('whoosh');await beat(480);if(!live())return;pose(o,'dizzy');how=Math.random()<.5?'jab':'upper'}
+ if(how=='mill'){pose(k,'spin');bang('whistle');await beat(660)}else{pose(k,'wind');shove(k,FLY.lean,280);await beat(280)}
+ if(!live())return;const up=how=='upper';pose(k,up?'upper':'punch');shove(k,up?FLY.hop:FLY.lunge,460);pose(o,'hurt','ko');shove(o,up?FLY.lift:FLY.knock,560);burst(o,fly,how=='mill'?9:6);bang('thud');if(fly=='coin')bang('coins',.05)};
+const fall=(i,s,ms)=>pug(i).animate([{transform:'none'},{transform:`translateY(${s?-58:-14}%) rotate(${s?(i?200:-200):(i?20:-20)}deg)`,offset:.4},{transform:`translate(${i?6:-6}%,13%) rotate(${(i?84:-84)+(s?(i?360:-360):0)}deg)`,offset:.8},{transform:`translate(${i?6:-6}%,10%) rotate(${(i?76:-76)+(s?(i?360:-360):0)}deg)`,offset:.9},{transform:`translate(${i?6:-6}%,13%) rotate(${(i?80:-80)+(s?(i?360:-360):0)}deg)`}],{duration:calm.matches||fast?1:ms,fill:'forwards'});
+// the part that helps: which one to buy, why, what the other one has going for it, and where
+const andAll=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L.at(-1);
+const rule=(k,win)=>{const V=$('verdict'),at=b=>{const s=cheap(b);return`${usd(s[1])} at ${esc(s[0])}`};
+ if(k<0){const c=duel[0].p<=duel[1].p?duel[0]:duel[1];V.innerHTML=`<h3>Too close to call</h3><p>They’re even over three rounds, so go with your own taste. ${esc(c.n)} is ${at(c)}.</p>`}
+ else{const a=duel[k],b=duel[1-k],dr=R1(R1(a.r)-R1(b.r)),dp=a.p-b.p,dv=R1(R1(w(a))-R1(w(b))),pts=x=>`${Math.abs(x).toFixed(1)} point${R1(Math.abs(x))==1?'':'s'}`,yes=[],no=[];
+  if(dr)(dr>0?yes:no).push(`rated ${pts(dr)} higher`);if(Math.abs(dp)>=.005)(dp<0?yes:no).push(`${usd(Math.abs(dp))} cheaper`);if(dv)(dv>0?yes:no).push('better for the money');
+  V.innerHTML=`<h3>Buy ${esc(a.n)}</h3><p>${w(a)<=-1?'Neither one’s a bargain, but it’s ':'It’s '}${andAll(yes)}.${no.length?` ${esc(b.n)} is ${andAll(no)}, if that matters more to you.`:''}${a.k!=b.k?` One’s ${a.k=='Rye'?'a rye':a.k=='Scotch'?'a Scotch':'a bourbon'} and one’s ${b.k=='Rye'?'a rye':b.k=='Scotch'?'a Scotch':'a bourbon'}, so value is each against its own kind.`:''}</p><p class="at">${at(a)}</p>`}
+ V.hidden=false};
+const fight=async()=>{const me=++bout,live=()=>me==bout&&!$('fight').hidden;phase='fight';fast=false;rail();tape();rise();const win=[0,0],D=[...'jab upper mill miss'.split(' ')].sort(()=>Math.random()-.5);
+ for(let r=0;r<3;r++){const R=RD[r],a=R.v(duel[0]),b=R.v(duel[1]),k=a==b?-1:a>b?0:1,T=$('tape').rows[r].querySelectorAll('td'),g=Math.min(1,Math.abs(a-b)/(R.full||Math.max(-a,-b)*.6||1));card(String(r+1));bang('bell');say(R.cry);await beat(1250);if(!live())return;
+  if(k<0){pose(0,'wind');pose(1,'wind');await beat(280);if(!live())return;for(const i of[0,1]){pose(i,'punch','ko');shove(i,FLY.knock,560);burst(i,R.fly,4);drain(i,Math.max(.1,life[i]-.15))}bang('thud')}
+  else{await swing(k,g>.6?'mill':D[r],me,R.fly);if(!live())return;win[k]++;drain(1-k,Math.max(.1,life[1-k]-.2-.24*g))}
+  T.forEach((t,i)=>t.className=i==k?'won':'');await beat(560);if(!live())return;for(const i of[0,1])pose(i,life[i]<.45?'dizzy':'guard','mad');await beat(520);if(!live())return}
+ const k=win[0]==win[1]?-1:win[0]>win[1]?0:1,sweep=win[k]==3;card('');
+ if(k<0){say('Last licks!');await beat(700);if(!live())return;for(const i of[0,1])pose(i,'punch');bang('thud');for(const i of[0,1]){burst(i,'star',5);drain(i,0)}await beat(240);if(!live())return;for(const i of[0,1]){pose(i,'ko','ko');fall(i,false,700)}bang('fall')}
+ else{say(sweep?'He’s windin’ up the big one!':'One more oughta do it!');await beat(500);if(!live())return;pose(k,'spin');bang('whistle');await beat(sweep?900:500);if(!live())return;pose(k,'upper');shove(k,FLY.hop,460);bang('thud');burst(1-k,'star',9);drain(1-k,0);pose(1-k,'ko','ko');fall(1-k,sweep,sweep?1100:750);bang('fall');await beat(sweep?1100:760);if(!live())return;bang('thud');pose(k,'guard')}
+ // Bandit counts. He never did get past three
+ $('ump').dataset.on=1;await beat(420);if(!live())return;for(const c of['1','2','3','10!']){$('ump').dataset.pose='up';await beat(190);if(!live())return;$('ump').dataset.pose='down';card(c);bang('knock');await beat(c=='10!'?700:400);if(!live())return}
+ $('ump').dataset.pose='win';if(k>=0){pose(k,'win','');bang('tada')}
+ const was=champ,call=bet;if(k>=0){const W=duel[k];out.add(duel[1-k].id);W.run=was==W?(W.run||0)+1:1;champ=W;if(!record||W.run>record.run){record={id:W.id,n:W.n,run:W.run};stow('banditRecord',record)}}
+ else{champ=was&&duel.includes(was)?was:duel[0];if(champ!=was)champ.run=0;out.add(duel[1-duel.indexOf(champ)].id)}
+ if(call!=null&&k>=0){calls.n++;if(call==k)calls.r++;stow('banditCalls',calls)}
+ phase='after';const nm=k<0?'':duel[k].n,last=weight=='mine'&&!pool().length;for(const i of[0,1]){i==k?tab(i,'Winner','won'):tab(i,'Swap');}
+ rule(k,win);rail();if(!calm.matches&&!fast)$('verdict').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:260,easing:'steps(4)'});
+ fast=false;const yell=k<0?'Double knockout! They’re both out cold.':last?`${nm} is the last one standin’ on yer list!`:sweep?`Knockout! ${nm} wins every round.`:`${nm} wins it on points.`;sing('say4',yell+(call==null||k<0?'':call==k?' You called it!':' There goes yer money.'));
+ setTimeout(()=>{if(me==bout)$('ump').dataset.on=''},calm.matches?0:2600)};
+$('acts').onclick=$('also').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a||!duel[0])return;if(a=='0'||a=='1'||a=='ring'){bet=a=='ring'?null:+a;for(const i of[0,1])bet==i?tab(i,'Yer pick','bet'):tab(i,'');fight()}
+ else if(a=='skip'){fast=true;hurry?.()}else if(a=='next'){band.hit('boing');next();rise()}else if(a=='fresh'){band.hit('boing');draw();rise()}
+ else if(a=='keep'){mine.has(champ.id)?mine.delete(champ.id):mine.add(champ.id);keepList();band.hit('knock');rail()}else if(a=='see')open(champ)};
+$('f-weight').innerHTML=Object.entries(WT).map(([k,v])=>`<button data-w="${k}" aria-pressed="${k==weight}">${v[0]}</button>`).join('');$('f-kind').innerHTML=KD.map(([k,t])=>`<button data-kd="${k}" aria-pressed="${k==kindOf}">${t}</button>`).join('');
+$('card').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=[weight,kindOf,champ,new Set(out)];if('w'in b.dataset)weight=b.dataset.w;else kindOf=b.dataset.kd;
+ if(draw())rise();else{const why=weight=='mine'?'Put at least two rated bottles on yer list first.':'Not enough of those on the truck to make a fight.';[weight,kindOf,champ,out]=was;$('short').textContent=why;$('short').hidden=false;return}
+ $('short').hidden=true;for(const x of $('card').querySelectorAll('button'))x.setAttribute('aria-pressed','w'in x.dataset?x.dataset.w==weight:x.dataset.kd==kindOf)};
 const swap2=i=>{const d=$('dlg');d.innerHTML=`<button id="x" aria-label="Close">×</button><div id="picker"><h2>Who’s fightin’?</h2><input id="pq" type="search" placeholder="Search rated bottles" aria-label="Search rated bottles" autocomplete="off"><div class="hits"></div></div>`;$('x').onclick=()=>d.close();
  const go=()=>{const q=flat($('pq').value).split(/\s+/).filter(Boolean),L=rated().filter(b=>!duel.includes(b)&&q.every(t=>flat(b.n).includes(t))).sort((a,b)=>q.length?0:mine.has(b.id)-mine.has(a.id)||w(b)-w(a)).slice(0,30);d.querySelector('.hits').innerHTML=L.map(b=>`<button data-id="${b.id}"><b>${esc(b.n)}</b><span>${usd(b.p)}</span></button>`).join('')||'<p class="quiet">Nobody rated by that name.</p>'};
- $('pq').oninput=go;go();d.querySelector('.hits').onclick=e=>{const b=e.target.closest('[data-id]');if(b){duel[i]=B.find(x=>x.id==b.dataset.id);d.close();corner()}};if(!d.open)d.showModal();d.scrollTop=0};
-for(const i of[0,1])$('pug'+PUG[i]).onclick=$('nm'+PUG[i]).onclick=()=>swap2(i);
-const challenge=b=>{const L=rated().filter(x=>x.k==b.k&&x!=b&&clan(x)!=clan(b)).sort((x,y)=>Math.abs(x.p-b.p)-Math.abs(y.p-b.p)).slice(0,6);duel=[b,L[hash(b.id+Date.now())%L.length]];$('dlg').close();if(page=='fight')corner();else{location.hash='fight'}};
-const enter=()=>{duel[0]?corner():draw()};
+ $('pq').oninput=go;go();d.querySelector('.hits').onclick=e=>{const b=e.target.closest('[data-id]');if(b){const old=duel[i],was=duel.includes(champ)&&champ!=old?champ:null;duel[i]=B.find(x=>x.id==b.dataset.id);champ=was;if(!was)out.clear();d.close();corner();sing('say4','In both corners: trouble.')}};if(!d.open)d.showModal();d.scrollTop=0};
+for(const i of[0,1])$('pug'+PUG[i]).onclick=$('nm'+PUG[i]).onclick=()=>phase!='fight'&&swap2(i);
+const challenge=b=>{const L=rated().filter(x=>x.k==b.k&&x!=b&&clan(x)!=clan(b)).sort((x,y)=>Math.abs(x.p-b.p)-Math.abs(y.p-b.p)).slice(0,6);duel=[b,L[hash(b.id+Date.now())%L.length]];champ=null;out.clear();phase='';weight=kindOf='';for(const x of $('card').querySelectorAll('button'))x.setAttribute('aria-pressed',!(x.dataset.w||x.dataset.kd));$('dlg').close();if(page=='fight'){corner();sing('say4','In both corners: trouble.')}else{location.hash='fight'}};
+const enter=()=>{if(!duel[0])return draw();if(phase!='after')corner();sing('say4','In both corners: trouble.')};
 
 const SIDE=["haul","fight"],NAV=[['truck','Truck'],['ask','Custom'],['search','Search'],['list','My list'],...(LEDGER?[['ledger','Ledger']]:[])];
 document.querySelectorAll('.nav').forEach(n=>{n.innerHTML=NAV.map(a=>`<button data-p="${a[0]}">${a[1]}</button>`).join('');n.onclick=e=>{const p=e.target.dataset.p;if(p)location.hash=p}});
