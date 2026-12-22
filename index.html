@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bandit’s Bottles</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A shady raccoon, a bootlegging truck, and good-value bourbon, rye and Scotch in Victoria, Texas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bandit’s Bottles">
+<meta property="og:description" content="A shady raccoon, a bootlegging truck, and good-value bourbon, rye and Scotch in Victoria, Texas.">
+<meta property="og:url" content="https://banditsbottles.bar/">
+<meta property="og:image" content="https://banditsbottles.bar/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://banditsbottles.bar/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a1816">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spicy+Rice&family=Overlock:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1a1816;--coal:#2a2724;--ash:#5a564e;--mid:#8b867a;--fog:#b7b2a4;--paper:#d8d3c4;--white:#f7f4e8;--big:"Spicy Rice","Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:700 17px/1.4 Overlock,system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--white)}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}svg{display:block}
+section{position:absolute;inset:0;overflow:hidden}
+/* old film: grain, scratches and dark corners over everything */
+#film{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at center,#0000 58%,#1a181699 112%)}
+#film canvas{position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);animation:grain .8s steps(1) infinite}
+@keyframes grain{0%{transform:none}20%{transform:translate(38px,-22px)}40%{transform:translate(-30px,34px)}60%{transform:translate(22px,44px)}80%{transform:translate(-46px,-30px)}}
+#film i{position:absolute;top:0;bottom:0;width:1px;background:#f7f4e855;animation:scr 5s steps(1) infinite}
+#film i+i{background:#1a181630;animation-duration:7.3s}
+@keyframes scr{0%{left:12%}14%{left:71%}22%{left:-9%}48%{left:88%}55%{left:-9%}80%{left:33%}86%{left:-9%}}
+
+@media(max-width:699px) and (min-height:641px){#road #name h1{font-size:clamp(56px,19vw,96px)}#name span{display:block}#road #moon{right:auto;left:6vw;top:calc(max(20px,4.2vh) + min(48vw,230px))}}
+.btn{border:4px solid var(--ink);border-radius:16px;background:var(--white);box-shadow:0 6px 0 var(--ink);font:400 23px/1.1 var(--big);min-height:58px;padding:0 20px}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.say{background:var(--white);border:4px solid var(--ink);padding:8px 14px 9px;border-radius:20px;font-weight:900;font-size:17px;line-height:1.22;text-wrap:balance}
+
+/* Roadside */
+#road{background:var(--paper);--h:min(49vh,86vw,560px)}
+#land{position:absolute;inset:0;width:100%;height:100%}
+#name{position:absolute;left:0;right:0;top:max(20px,4.2vh);text-align:center;padding:0 14px}
+#name h1{font:400 clamp(58px,9vw,104px)/.88 var(--big);word-spacing:.3em;color:var(--white);-webkit-text-stroke:clamp(10px,2.600vw,16px) var(--ink);paint-order:stroke fill;filter:none}
+#name p{margin-top:12px;font-weight:900;font-size:19px}
+#moon{position:absolute;right:max(5vw,calc(50% - 560px));top:calc(max(20px,4.2vh) + clamp(100px,27vw,150px));width:clamp(84px,12vw,140px);transform-origin:50% 60%;animation:rock 2.4s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+#rig{position:absolute;bottom:17.500%;left:max(-3vw,calc(50% - var(--h)*1.04));height:calc(var(--h)*.86);aspect-ratio:900/480;overflow:visible}
+#coon{position:absolute;bottom:13%;right:max(1vw,calc(50% - var(--h)*1.0));height:var(--h);aspect-ratio:596/776;overflow:visible;cursor:pointer}
+.jig{animation:jig .44s steps(3) infinite alternate}@keyframes jig{to{transform:translateY(5px)}}
+.wh{transform-box:fill-box;transform-origin:center;animation:sq .44s steps(3) infinite alternate}@keyframes sq{to{transform:scale(1.03,.97)}}
+.bob{transform-box:view-box;transform-origin:370px 796px;animation:bob .62s ease-in-out infinite alternate}@keyframes bob{from{transform:scale(1.012,.982)}to{transform:scale(.992,1.012)}}
+.nod{transform-box:fill-box;transform-origin:50% 90%;animation:nod 1.24s ease-in-out infinite alternate}@keyframes nod{from{transform:rotate(-2.500deg)}to{transform:rotate(3deg)}}
+.tail{transform-box:fill-box;transform-origin:10% 70%;animation:nod .62s ease-in-out infinite alternate}
+.look{animation:look 5s steps(1) infinite}@keyframes look{0%{transform:none}46%{transform:translateX(20px)}72%{transform:none}}
+.puff{transform-box:fill-box;transform-origin:center;animation:puff 1.6s linear infinite}.puff+.puff{animation-delay:-.8s}@keyframes puff{from{transform:scale(.2)}70%{opacity:1}to{transform:translate(70px,-46px) scale(1.5);opacity:0}}
+#say1{position:absolute;right:max(4vw,calc(50% - var(--h)*.86));bottom:calc(13% + var(--h) + 12px);max-width:min(300px,62vw)}
+#go{position:absolute;left:50%;translate:-50% 0;bottom:max(20px,3.200%);width:min(320px,calc(100% - 40px))}
+
+/* Truck bed */
+#bed{display:flex;flex-direction:column;align-items:center;background:var(--mid)}
+#wild{position:absolute;inset:0;width:100%;height:100%}
+.truck{position:relative;flex:1;width:min(100%,740px);display:flex;flex-direction:column;min-height:0}
+#box{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:relative;z-index:4;display:flex;align-items:center;padding:7px 12px 0}
+.bar b{flex:1;font:400 25px/1 var(--big);text-align:center}
+.bar button{width:46px;height:46px;border:0;background:none;padding:10px}
+.boss{position:relative;z-index:3;flex:1 1 0;min-height:112px}
+#bust{position:absolute;bottom:0;left:50%;translate:-50% 0;height:100%;max-height:250px;aspect-ratio:460/384;overflow:visible;pointer-events:none}
+#say2{position:absolute;z-index:4;right:calc(50% + min(24vw,124px));bottom:20px;width:max-content;max-width:min(190px,25%);font-size:15px;padding:6px 9px 7px;border-width:3px;border-radius:14px}
+.crates{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0 8%}
+.crates button{grid-column:span 2;min-height:46px;border:4px solid var(--ink);border-radius:5px;padding:2px;font:400 clamp(14px,4vw,20px)/1 var(--big);background:linear-gradient(90deg,var(--ink) 3px,#0000 0) 6px 0/calc(100% - 15px) 100%,var(--fog)}
+.crates button[aria-pressed=true]{background-color:var(--white);animation:hop .3s}@keyframes hop{40%{transform:translateY(-7px) rotate(-1.500deg)}}
+.crates .you{background-color:var(--ash);color:var(--white)}.crates .you[aria-pressed=true]{color:var(--ink)}
+.gate{position:relative;z-index:2;margin-top:8px;height:clamp(178px,31vh,290px);flex:none}
+.gate:before{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);background:linear-gradient(var(--ink) 5px,#0000 0),repeating-linear-gradient(90deg,#0000 0 11.6%,var(--ink) 11.6% 12.2%),var(--fog)}
+.gate:after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:18px;background:var(--mid);border:4px solid var(--ink);border-width:4px 0}
+.floor .gate:before{background:linear-gradient(var(--ink) 5px,#0000 0),linear-gradient(#0000 80%,var(--ink) 80% 84%,var(--fog) 84%),var(--coal)}
+#shelf{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;--w:clamp(100px,17vh,150px);padding:0 calc(50% - var(--w)/2);z-index:1}
+#shelf::-webkit-scrollbar{display:none}
+#shelf button{flex:0 0 var(--w);height:100%;border:0;background:none;padding:0 0 7%;scroll-snap-align:center;display:flex;align-items:flex-end;justify-content:center;transform:scale(.74);transform-origin:50% 90%;transition:transform .22s}
+#shelf button.on{transform:none;position:relative;z-index:2}
+#shelf svg{height:100%;max-width:100%;overflow:visible}
+.wk,.ar{display:none}.on .wk,.on .ar{display:block}.on .zz{display:none}
+#shelf .on .bd{transform-origin:50px 232px;animation:jive .5s ease-in-out infinite alternate}@keyframes jive{from{transform:skewX(-3deg) scaleY(.985)}to{transform:skewX(3deg) scaleY(1.015)}}
+.pop button svg{animation:pop .36s cubic-bezier(.3,1.6,.6,1) backwards;animation-delay:calc(var(--i)*45ms)}@keyframes pop{from{transform:translateY(46%) scaleY(.6);opacity:0}}
+.tagrow{position:relative;z-index:3;margin-top:16px;width:100%;padding:10px 10px 6px;background:var(--ash);display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:5px 8px;align-items:center}
+.arr{height:66px;border:4px solid var(--ink);border-radius:12px;background:var(--white);display:grid;place-items:center;padding:0}.arr svg{width:22px}.arr:disabled{opacity:.35}
+#tag{border:4px solid var(--ink);border-radius:12px;text-align:start;background:var(--white);padding:7px 13px 8px;min-height:102px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-content:center}
+#tag b{font:400 20px/1.08 var(--big);grid-column:1/3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#tag .p{font:400 27px/1 var(--big);align-self:end;grid-area:2/2}
+#tag .p i{display:block;font:900 16px/1.3 Overlock,sans-serif;text-align:end}#tag small{align-self:end;font-size:16px;line-height:1.3}
+.fine{grid-column:1/4;text-align:center;font-size:14px;line-height:1.3;color:var(--white)}
+nav{flex:none;position:relative;z-index:5;width:100%;display:flex;justify-content:center;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:0 1 180px;padding:0 4px;min-height:56px;border:0;background:none;color:var(--fog);font:400 18px/1 var(--big)}
+nav button[aria-current=page]{color:var(--white);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}
+nav button:focus-visible{outline-color:var(--white);outline-offset:-5px}
+
+/* What are you after? */
+#ask{background:var(--paper);display:flex;flex-direction:column}
+#ask main{flex:1;overflow-y:auto;padding:14px max(16px,calc(50vw - 340px)) 20px}
+.host{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:6px}.host svg{width:104px;height:104px;overflow:visible}.host h2{font:400 26px/1.08 var(--big)}
+fieldset{border:0;margin:18px 0 0;padding:0}legend{font:400 22px/1.1 var(--big);padding:0 0 8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:46px;border:4px solid var(--ink);border-radius:23px;background:var(--white);padding:0 14px;font-weight:900}
+.ch button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.no button[aria-pressed=true]{text-decoration:line-through;text-decoration-thickness:3px}
+#ask details{margin-top:18px;border-top:4px solid var(--ink)}summary{font:400 20px/1 var(--big);padding:16px 0 4px;min-height:48px;cursor:pointer}
+.pour{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px max(16px,calc(50vw - 340px)) 16px;background:var(--mid);border-top:4px solid var(--ink)}
+.pour p{grid-column:1/3;font-size:15px;line-height:1.3;color:var(--white);background:var(--coal);border-radius:10px;padding:6px 12px}
+.taste{border-top:4px solid var(--ink);margin-top:14px;padding-top:10px}.taste h3{font:400 21px/1.1 var(--big);margin:0 0 4px}.taste p{font-size:16px;line-height:1.35;margin-top:3px}
+#tag .w{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Lists */
+#pages{background:var(--paper);display:flex;flex-direction:column}
+#pages main{flex:1;overflow-y:auto;padding:16px max(16px,calc(50vw - 340px)) 30px}
+#pages h2{font:400 40px/1 var(--big);margin-bottom:12px}
+#q,.pick select{width:100%;border:4px solid var(--ink);border-radius:12px;background:var(--white);font-size:17px}
+#q{height:54px;padding:0 14px}#q::placeholder{color:var(--ash)}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 10px;margin:10px 0 4px}.pick label{font-size:15px}.pick select{display:block;height:48px;padding:0 8px;font-size:16px}
+#rows{list-style:none;margin:0;padding:0}
+#rows button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 12px;width:100%;border:0;border-bottom:4px solid var(--ink);background:none;text-align:start;padding:12px 0 10px}
+#rows svg{height:84px;width:44px;grid-row:1/3}#rows b{font-weight:900;font-size:19px;line-height:1.15;align-self:end;overflow-wrap:anywhere}#rows .p{font:400 23px/1 var(--big);align-self:end}
+#rows small{grid-column:2/4;font-size:16px;line-height:1.3;align-self:start}
+.quiet{padding:12px 0;max-width:56ch}#more{width:100%;margin:14px 0 8px}
+
+dialog{width:min(100%,540px);max-width:none;max-height:94%;margin:auto auto 0;border:5px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;background:var(--paper);color:var(--ink);padding:18px 18px max(16px,env(safe-area-inset-bottom));overflow-y:auto}
+dialog::backdrop{background:#1a1816cc}
+@media(min-width:700px) and (min-height:760px){dialog{margin:auto;border:5px solid var(--ink);border-radius:24px}}
+dialog h2{font:400 31px/1.04 var(--big);padding-right:46px;overflow-wrap:anywhere}
+#x{position:absolute;right:8px;top:10px;width:46px;height:46px;border:0;background:none;font:400 34px/1 var(--big)}
+.two{display:grid;grid-template-columns:92px minmax(0,1fr);gap:40px;margin:10px 0 14px;align-items:end;padding-inline-start:26px}.two>svg{height:218px;width:92px;overflow:visible}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:17px}dt,dd{margin:0;padding:5px 0;border-bottom:3px solid var(--mid)}dd{text-align:end;font-weight:900}
+.quote{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;font-size:18px;line-height:1.25;margin:0}
+.quote svg{width:84px;height:84px;overflow:visible}
+.act{display:grid;gap:14px;margin-top:14px}.act a{display:grid;place-items:center;color:var(--ink);text-decoration:none;text-align:center;font-size:21px}.act #keep{background:var(--ink);color:var(--white)}
+.tiny{font-size:15px;margin-top:14px}
+@media(max-height:640px){.crates button{min-height:44px}#name h1{font-size:min(54px,12vw)}#name p{margin-top:8px;font-size:17px}#road #moon{width:64px;top:112px;right:auto;left:6vw}#tag{min-height:82px;padding-block:4px}.boss{min-height:72px}.gate{height:142px;margin-top:5px}.tagrow{padding:6px 10px 4px}#say2{bottom:3px;font-size:14px;line-height:1.1}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="tl"><path id="tp" d="M430 660C500 760 640 730 640 610C642 540 600 500 566 520C540 536 556 566 570 590C590 640 530 670 470 610Z"/></clipPath>
+<g id="head" stroke="#1a1816" stroke-linejoin="round" stroke-linecap="round" transform="translate(-384 -290)"><path d="M232 240C190 150 214 120 246 126C284 134 300 180 304 214ZM536 236C576 146 550 118 520 124C482 134 466 180 462 212Z" fill="#8f8a7d" stroke="#1a1816" stroke-width="8"/><path d="M244 206C226 160 236 148 250 152C268 160 276 180 278 200ZM524 202C540 158 530 146 516 150C498 158 490 180 488 198Z" fill="#1a1816"/>
+<path d="M384 176C480 176 536 226 540 290L580 312L546 324L568 352L526 354C490 412 430 428 384 428C338 428 278 412 242 354L200 352L222 324L188 312L228 290C232 226 288 176 384 176Z" fill="#c4bfb1" stroke="#1a1816" stroke-width="8"/>
+<path d="M384 214C330 196 250 224 246 296C248 350 330 356 372 316H396C438 356 520 350 522 296C518 224 438 196 384 214Z" fill="#1a1816"/>
+<path d="M384 306C330 306 286 340 284 366C300 404 340 420 384 420C428 420 468 404 484 366C482 340 438 306 384 306Z" fill="#f7f4e8"/>
+<g><ellipse cx="322" cy="274" rx="31" ry="46" fill="#f7f4e8"/><ellipse cx="446" cy="274" rx="31" ry="46" fill="#f7f4e8"/><g class="look"><path d="M308 284L290 270A17 26 0 1 0 318 264ZM432 284L414 270A17 26 0 1 0 442 264Z" fill="#1a1816"/></g><path d="M280 214H364V262Q322 236 280 246ZM404 214H488V246Q446 236 404 262Z" fill="#1a1816"/><path d="M286 250Q324 238 360 264M482 250Q444 238 408 264" stroke="#8f8a7d" stroke-width="6" fill="none"/></g>
+<ellipse cx="384" cy="322" rx="32" ry="22" fill="#1a1816"/><ellipse cx="374" cy="314" rx="10" ry="5" fill="#f7f4e8"/><path d="M300 358Q384 420 472 346M294 348q0 12 12 18M476 334q8 8 0 22" fill="none" stroke="#1a1816" stroke-width="7"/><path d="M420 382L426 402L440 372Z" fill="#fff" stroke="#1a1816" stroke-width="5"/><path d="M322 374L236 404" stroke="#1a1816" stroke-width="13"/><path d="M322 374L236 404" stroke="#f7f4e8" stroke-width="5"/>
+<g transform="rotate(-7 384 170)"><path d="M286 172C276 90 300 40 340 42C362 42 372 58 388 58C404 58 416 40 440 42C480 48 494 100 484 172Z" fill="#6e6a61" stroke="#1a1816" stroke-width="8"/><path d="M282 138Q384 164 486 138L486 176Q384 200 282 176Z" fill="#1a1816"/><path d="M206 166C290 188 480 188 566 160C562 212 470 226 384 226C298 226 212 214 206 166Z" fill="#6e6a61" stroke="#1a1816" stroke-width="8"/></g></g>
+</defs></svg>
+
+<section id="road" aria-label="The roadside">
+ <svg id="land" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
+ <svg id="moon" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="54" fill="#f7f4e8" stroke="#1a1816" stroke-width="6"/><path d="M-26-10q9-13 18 0M10-10q9-13 18 0M-22 14q24 28 46-2" fill="none" stroke="#1a1816" stroke-width="6" stroke-linecap="round"/><circle cx="-34" cy="8" r="7" fill="#b7b2a4"/><circle cx="37" cy="7" r="7" fill="#b7b2a4"/></svg>
+ <svg id="rig" viewBox="0 0 900 480" aria-hidden="true"></svg>
+ <svg id="coon" viewBox="62 30 596 776" role="img" aria-label="A grinning cartoon raccoon in a fedora holds his trench coat open to show six whiskey bottles"><ellipse cx="370" cy="792" rx="220" ry="16" fill="#1a1816" opacity=".5"/><g class="bob"><ellipse cx="370" cy="792" rx="220" ry="18" fill="#1a1816" opacity=".45"/>
+<g stroke-linejoin="round" stroke-linecap="round"><g class="tail"><use href="#tp" fill="#b7b2a4"/><g clip-path="url(#tl)" stroke="#1a1816" stroke-width="30" fill="none"><path d="M470 640L450 750M545 640L560 760M580 610L670 660M560 560L670 540"/></g><use href="#tp" fill="none" stroke="#1a1816" stroke-width="8"/></g>
+<path d="M345 650C340 700 330 720 326 760M425 650C432 700 440 720 440 760" fill="none" stroke="#1a1816" stroke-width="24"/><path d="M340 748Q348 792 330 796H240Q232 756 280 752Q300 750 312 738ZM428 748Q420 792 436 796H532Q540 756 490 752Q470 750 456 738Z" fill="#3b3833" stroke="#1a1816" stroke-width="7"/><path d="M262 770q14-10 26-6M484 764q18-2 28 8" stroke="#f7f4e8" stroke-width="6" fill="none"/>
+<path d="M385 420C310 420 300 520 306 600Q312 690 385 690Q462 690 466 600C470 520 460 420 385 420Z" fill="#1a1816"/><path d="M372 450C330 470 326 640 372 664C420 650 418 470 372 450Z" fill="#f7f4e8"/>
+<path d="M330 430C250 440 170 462 128 486L96 706Q200 744 322 704Q300 560 330 430Z" fill="#5a564e" stroke="#1a1816" stroke-width="8"/><path d="M312 462C240 470 190 484 148 502L122 690Q210 716 300 688Q290 560 312 462Z" fill="#2a2724"/>
+<g stroke="#1a1816" stroke-width="5"><g id="bt"><path d="M166 512h16v24q14 6 14 22v40h-44v-40q0-16 14-22Z" fill="#cfc9b8"/><path d="M152 560h44v26h-44Z" fill="#f7f4e8"/><path d="M165 500h18v14h-18Z" fill="#77736a"/></g><use href="#bt" x="54" y="-6"/><use href="#bt" x="108" y="-12"/><use href="#bt" x="-8" y="96"/><use href="#bt" x="48" y="94"/><use href="#bt" x="104" y="88"/></g>
+<g font-family="Spicy Rice,Arial Black" font-size="13" fill="#1a1816" text-anchor="middle"><text x="174" y="578">XXX</text><text x="228" y="572">XXX</text><text x="282" y="566">XXX</text><text x="166" y="674">XXX</text><text x="222" y="672">XXX</text><text x="278" y="666">XXX</text></g>
+<path d="M436 428C500 470 520 600 520 704Q470 728 412 706Q432 560 436 428Z" fill="#8f8a7d" stroke="#1a1816" stroke-width="8"/><g fill="#1a1816"><circle cx="446" cy="560" r="8"/><circle cx="442" cy="610" r="8"/><circle cx="436" cy="660" r="8"/></g>
+<path d="M330 450C270 420 180 420 128 470" fill="none" stroke="#1a1816" stroke-width="30"/><path d="M452 462C560 470 590 550 500 606" fill="none" stroke="#1a1816" stroke-width="30"/>
+<path d="M142 452Q120 432 96 446Q70 446 74 468Q60 480 74 492Q72 512 94 508Q112 520 130 504Q156 496 152 470Z" fill="#f7f4e8" stroke="#1a1816" stroke-width="7"/><path d="M82 468h26M80 490h26M148 448l14 34" stroke="#1a1816" stroke-width="6"/>
+<path d="M520 578Q540 602 520 626Q500 646 478 632Q460 640 460 620Q448 606 468 598Q490 566 520 578Z" fill="#f7f4e8" stroke="#1a1816" stroke-width="7"/><path d="M468 600l24 6M464 618l22 0" stroke="#1a1816" stroke-width="6"/>
+<path d="M288 410L262 350L380 424L500 344L484 412L430 470L384 432L330 470Z" fill="#8f8a7d" stroke="#1a1816" stroke-width="8"/>
+<g class="nod"><path d="M232 240C190 150 214 120 246 126C284 134 300 180 304 214ZM536 236C576 146 550 118 520 124C482 134 466 180 462 212Z" fill="#8f8a7d" stroke="#1a1816" stroke-width="8"/><path d="M244 206C226 160 236 148 250 152C268 160 276 180 278 200ZM524 202C540 158 530 146 516 150C498 158 490 180 488 198Z" fill="#1a1816"/>
+<path d="M384 176C480 176 536 226 540 290L580 312L546 324L568 352L526 354C490 412 430 428 384 428C338 428 278 412 242 354L200 352L222 324L188 312L228 290C232 226 288 176 384 176Z" fill="#c4bfb1" stroke="#1a1816" stroke-width="8"/>
+<path d="M384 214C330 196 250 224 246 296C248 350 330 356 372 316H396C438 356 520 350 522 296C518 224 438 196 384 214Z" fill="#1a1816"/>
+<path d="M384 306C330 306 286 340 284 366C300 404 340 420 384 420C428 420 468 404 484 366C482 340 438 306 384 306Z" fill="#f7f4e8"/>
+<g><ellipse cx="322" cy="274" rx="31" ry="46" fill="#f7f4e8"/><ellipse cx="446" cy="274" rx="31" ry="46" fill="#f7f4e8"/><g class="look"><path d="M308 284L290 270A17 26 0 1 0 318 264ZM432 284L414 270A17 26 0 1 0 442 264Z" fill="#1a1816"/></g><path d="M280 214H364V262Q322 236 280 246ZM404 214H488V246Q446 236 404 262Z" fill="#1a1816"/><path d="M286 250Q324 238 360 264M482 250Q444 238 408 264" stroke="#8f8a7d" stroke-width="6" fill="none"/></g>
+<ellipse cx="384" cy="322" rx="32" ry="22" fill="#1a1816"/><ellipse cx="374" cy="314" rx="10" ry="5" fill="#f7f4e8"/><path d="M300 358Q384 420 472 346M294 348q0 12 12 18M476 334q8 8 0 22" fill="none" stroke="#1a1816" stroke-width="7"/><path d="M420 382L426 402L440 372Z" fill="#fff" stroke="#1a1816" stroke-width="5"/><path d="M322 374L236 404" stroke="#1a1816" stroke-width="13"/><path d="M322 374L236 404" stroke="#f7f4e8" stroke-width="5"/>
+<g transform="rotate(-7 384 170)"><path d="M286 172C276 90 300 40 340 42C362 42 372 58 388 58C404 58 416 40 440 42C480 48 494 100 484 172Z" fill="#6e6a61" stroke="#1a1816" stroke-width="8"/><path d="M282 138Q384 164 486 138L486 176Q384 200 282 176Z" fill="#1a1816"/><path d="M206 166C290 188 480 188 566 160C562 212 470 226 384 226C298 226 212 214 206 166Z" fill="#6e6a61" stroke="#1a1816" stroke-width="8"/></g></g></g></g></svg>
+ <div id="name"><h1>Bandit’s <span>Bottles</span></h1><p>Back-road whiskey in Victoria, Texas</p></div>
+ <p class="say" id="say1">Psst! Lookin’ for whiskey?</p>
+ <button id="go" class="btn">Look in the truck</button>
+</section>
+
+<section id="bed" aria-label="The back of the truck" hidden>
+ <svg id="wild" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
+ <div class="truck" id="truck"><svg id="box" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#1a1816" stroke-width="5"><path vector-effect="non-scaling-stroke" d="M0 101V15Q0 1 50 .8Q100 1 100 15V101Z" fill="#b7b2a4"/><path vector-effect="non-scaling-stroke" d="M5 101V19Q5 8.500 50 8Q95 8.500 95 19V101Z" fill="#2a2724"/><path vector-effect="non-scaling-stroke" d="M17 101V25Q17 16 50 15.500Q83 16 83 25V101Z" fill="#3b3833"/><path vector-effect="non-scaling-stroke" d="M17 34H83M17 44H83M17 54H83" stroke-width="3"/></g></svg>
+  <div class="bar"><button id="back" aria-label="Back to the road"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 10l7 7"/></svg></button><b>Bandit’s Bottles</b><span style="width:46px"></span></div>
+  <div class="boss"><svg id="bust" viewBox="-230 -254 460 384" aria-hidden="true"><g stroke="#1a1816" stroke-linejoin="round" stroke-linecap="round"><g stroke-width="7"><g transform="translate(44 6)"><path d="M176-300V-196" /><path d="M150-196H202L212-172H140Z" fill="#8b867a"/><circle cx="176" cy="-150" r="24" fill="#f7f4e8"/><path d="M132-140l-20 8M144-116l-14 18M176-108v22M208-116l14 18M220-140l20 8" stroke="#f7f4e8"/></g></g>
+   <path d="M-150 130C-150 90-110 66-60 62H60C110 66 150 90 150 130Z" fill="#8f8a7d" stroke-width="8"/><path d="M-96 120L-122 60L0 134L116 54L100 122L46 130H-50Z" fill="#8f8a7d" stroke-width="8"/><g class="nod"><use href="#head"/></g>
+   <g id="mitt"><path d="M-150 92Q-176 88-178 112Q-190 122-180 134Q-180 156-162 152Q-148 164-134 152Q-116 154-114 134Q-104 116-118 106Q-126 88-150 92Z" fill="#f7f4e8" stroke-width="7"/><path d="M-162 128V146M-146 126V150M-130 128V146" stroke-width="6"/></g><use href="#mitt" transform="scale(-1 1)"/></g></svg><p class="say" id="say2" aria-live="polite"></p></div>
+  <div class="crates" id="crates" role="group" aria-label="Crates"></div>
+  <div class="gate"><div id="shelf" tabindex="0" aria-label="Bottles on the tailgate"></div></div>
+  <div class="tagrow"><button class="arr" id="prev" aria-label="Previous bottle"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 10l7 7"/></svg></button><button id="tag">Unloading the truck…</button><button class="arr" id="next" aria-label="Next bottle"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 3 7 7-7 7"/></svg></button><span class="fine" id="when"></span></div>
+ </div><nav class="nav"></nav>
+</section>
+
+<section id="ask" aria-label="Pick by taste" hidden><main><div class="host"><svg viewBox="-200 -254 400 400" aria-hidden="true"><use href="#head"/></svg><h2>So, what’re ya in the mood for?</h2></div>
+ <fieldset><legend>I want to taste</legend><div class="ch" id="c-flavors"></div></fieldset>
+ <fieldset><legend>Kind</legend><div class="ch" id="c-kinds"></div></fieldset>
+ <fieldset><legend>Strength</legend><div class="ch" id="c-strength"></div></fieldset>
+ <details id="pick-more"><summary>Pickier than that</summary>
+ <fieldset class="no"><legend>Keep it away from me</legend><div class="ch" id="c-avoid"></div></fieldset>
+ <fieldset><legend>Style</legend><div class="ch" id="c-recipe"></div></fieldset>
+ <fieldset><legend>Finished in</legend><div class="ch" id="c-cask"></div></fieldset>
+ <fieldset><legend>Age on the label</legend><div class="ch" id="c-minAge"></div></fieldset></details></main>
+ <div class="pour"><p id="left" role="status"></p><button class="btn" id="wipe">Clear</button><button class="btn" id="pour">Show me</button></div><nav class="nav"></nav></section>
+
+<section id="pages" hidden><main id="scroll"><h2 id="ph"></h2><div id="tools"><input id="q" type="search" placeholder="Search bottles" aria-label="Search bottles" autocomplete="off">
+ <div class="pick"><label>Kind<select id="kind"><option value="">All whiskey</option><option>Bourbon</option><option>Rye</option><option>Scotch</option></select></label><label>Store<select id="store"><option value="">All stores</option><option>Spec's</option><option>Twin Liquors</option><option>Zipps</option></select></label><label>Up to<select id="max"><option value="0">Any price</option><option value="20">$20</option><option value="30">$30</option><option value="50">$50</option><option value="75">$75</option><option value="100">$100</option><option value="150">$150</option></select></label><label>Sort by<select id="sort"><option value="v">Best value</option><option value="r">Rating</option><option value="p">Low price</option></select></label></div></div>
+ <p class="quiet" id="note"></p><ul id="rows"></ul><button class="btn" id="more" hidden>Show more</button></main><nav class="nav"></nav></section>
+<dialog id="dlg" aria-labelledby="dh"></dialog>
+<div id="film" aria-hidden="true"><canvas id="gr" width="300" height="300"></canvas><i></i><i></i></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let B=[],pulled='';
+const usd=n=>'$'+Number(n).toFixed(2);
+// value = rating minus the rating typical at that price, worked out separately for each kind.
+// Scotch scores spread about 1.5 times wider than bourbon and rye, so w() evens them out for mixed lists.
+const w=b=>b.v==null?-99:b.v/(b.k=='Scotch'?1.5:1);
+const deal=b=>b.v==null?'':w(b)>=2?'standout value':w(b)>=1?'good value':w(b)>-1?'fair price':'pricey for its rating';
+const cheap=(b,s)=>b.s.filter(x=>!s||x[0]==s).sort((a,c)=>a[1]-c[1])[0];
+const CR=[['Bourbon',b=>b.k=='Bourbon','Bourbon! Best buys up front.'],['Rye',b=>b.k=='Rye','Rye. For folks with opinions.'],['Scotch',b=>b.k=='Scotch','Scotch! Came in by boat.'],['Under $30',b=>b.p<30,'Light wallet? No shame.'],['False floor',()=>1,'You never saw this.'],['My taste',null,'']];
+// what the raccoon says: picked from what is true about the bottle
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const pick=(b,L)=>L[hash(b.id)%L.length];
+const quip=b=>b.v==null?pick(b,['Not enough reviews. You go first.','Nobody’s talkin’ about this one.','I got no dirt on it. Yet.']):/On sale/.test(b.note||'')?pick(b,['Marked down. Don’t ask why.','On sale! I had nothin’ to do with it.']):b.pf>=115?'Stand back when you open it.':w(b)>=2?pick(b,['At that price? It’s a crime.','Take it before I change my mind.','I’m practically robbin’ myself.']):w(b)<=-1?pick(b,['You’re payin’ for the label, pal.','Pretty bottle. Pretty steep.','Even I wouldn’t charge that.']):b.c>=100?pick(b,['Everybody knows this fella.','Ask around. They’ll vouch.']):b.p<25?pick(b,['Cheap and cheerful, like me.','Spare change. Real whiskey.']):b.p>=100?pick(b,['Fancy! Who’s askin’?','Keep that one under your coat.']):pick(b,['Smooth talker, this one.','Fell off a truck. This truck.','Wrap it in newspaper.','You didn’t get it from me.']);
+
+// Unranked whiskey matcher. data = flavors.json, pick = what the person chose. Every field is optional:
+// { kinds:['Bourbon'], flavors:['caramel','smoky'], avoid:['pepper'], strength:['easy'], recipe:['wheated'], cask:['sherry'], minAge:10 }
+// Facts (kinds, strength, recipe, cask, minAge) are must-haves. Flavors sort bottles into groups, never a score.
+// Returns {full:[], some:[], likely:[], unknown:n (left out because no tasting notes were found)}; each item {id, why:[...], missing:[...]}, in name order.
+const STRENGTH={easy:p=>p<=86,medium:p=>p>86&&p<100,strong:p=>p>=100&&p<110,big:p=>p>=110};
+function matchWhiskey(data,pick){
+  const P={kinds:[],flavors:[],avoid:[],strength:[],recipe:[],cask:[],minAge:0,...pick},out={full:[],some:[],likely:[],unknown:0};
+  for(const [id,e] of Object.entries(data.bottles)){
+    if(P.kinds.length&&!P.kinds.includes(e.k))continue;
+    if(P.recipe.length&&!P.recipe.includes(e.r))continue;
+    if(P.cask.length&&!P.cask.includes(e.fin))continue;
+    if(P.minAge&&!(e.age>=P.minAge))continue;
+    if(P.strength.length&&!(e.pf&&P.strength.some(s=>STRENGTH[s](e.pf))))continue;
+    const f=e.f||{},h=e.h||{};
+    if(P.avoid.some(g=>f[g]||h[g]))continue;
+    const noted=P.flavors.filter(g=>f[g]),hinted=P.flavors.filter(g=>!f[g]&&h[g]),missing=P.flavors.filter(g=>!f[g]&&!h[g]);
+    const item={id,why:[...noted.map(g=>({flavor:g,words:f[g]})),...hinted.map(g=>({flavor:g,likely:h[g]}))],missing};
+    if(!P.flavors.length||noted.length===P.flavors.length)out.full.push(item);
+    else if(!missing.length)out.likely.push(item);
+    else if(P.flavors.length>1&&noted.length*2>=P.flavors.length)out.some.push(item);
+    else if(!e.src)out.unknown++;
+  }
+  const n=x=>data.bottles[x.id].n;
+  for(const k of ['full','some','likely'])out[k].sort((a,b)=>n(a).localeCompare(n(b)));
+  return out;
+}
+
+// what each choice is called on the page
+const FL={caramel:'Caramel and vanilla',honey:'Honey and maple',chocolate:'Chocolate and coffee',darkfruit:'Dark fruit',brightfruit:'Citrus and orchard fruit',nutty:'Nutty',spice:'Baking spice',pepper:'Pepper',oak:'Oak, leather and tobacco',smoky:'Smoky',herbal:'Mint, herbs and flowers',grain:'Grain',coastal:'Sea salt'};
+const OPT={flavors:FL,kinds:{Bourbon:'Bourbon',Rye:'Rye',Scotch:'Scotch'},strength:{easy:'Easy, 86 proof or less',medium:'Medium, 87 to 99',strong:'Strong, 100 to 109',big:'Big, 110 and up'},avoid:FL,recipe:{standard:'Classic bourbon',wheated:'Wheated bourbon',highrye:'High-rye bourbon',rye:'Classic rye',bigrye:'Nearly all rye',malt:'Single malt',blend:'Blended Scotch'},cask:{sherry:'Sherry cask',port:'Port cask',wine:'Wine cask',rum:'Rum cask',toasted:'Extra or toasted oak'},minAge:{8:'8 years or more',10:'10 or more',12:'12 or more',15:'15 or more',18:'18 or more'}};
+let T={bottles:{}},M=null;const NONE=()=>({kinds:[],flavors:[],avoid:[],strength:[],recipe:[],cask:[],minAge:0});let P=NONE();
+try{const q=JSON.parse(localStorage.getItem('banditPick')||'{}');for(const k in P)if(k=='minAge'?+q[k]:Array.isArray(q[k]))P[k]=k=='minAge'?+q[k]:q[k].filter(v=>OPT[k][v])}catch{}
+const low=g=>FL[g].toLowerCase(),picked=()=>Object.values(P).some(v=>v.length||v>0);
+const match=()=>{const m=matchWhiskey(T,P),L=[];for(const g of['full','likely','some'])for(const i of m[g])L.push({...i,g});
+ // facts a bottle doesn't list can't be checked, so say how many that left out
+ const gap=Object.values(T.bottles).filter(e=>(!P.kinds.length||P.kinds.includes(e.k))&&(P.strength.length&&!e.pf||P.recipe.length&&!e.r||P.minAge&&!e.age)).length;
+ return{L,unknown:m.unknown,gap}};
+const leftOut=m=>[m.unknown?`${m.unknown} more ${m.unknown>1?'have':'has'} no tasting notes`:'',m.gap?`${m.gap} ${m.gap>1?'don’t':'doesn’t'} list the ${[P.strength.length&&'proof',P.recipe.length&&'style',P.minAge&&'age'].filter(Boolean).join(' or ')}`:''].filter(Boolean).join(', and ');
+const GR={full:'Has it all',likely:'Likely match',some:'Has some of it'};
+const why=i=>i.why.map(y=>y.words?y.words.join(', '):`likely ${low(y.flavor)}`).join(', ');
+
+// bottles: five cartoon shapes that wake up when you reach them
+const SH=['M40 14h20v40c0 12 28 16 28 40v126q0 12-12 12H24q-12 0-12-12V94c0-24 28-28 28-40z','M39 14h22v44c0 8 25 8 25 24v138q0 12-12 12H26q-12 0-12-12V82c0-16 25-16 25-24z','M40 14h20v52c0 16 20 18 20 36v118q0 12-12 12H32q-12 0-12-12V102c0-18 20-20 20-36z','M38 22h24v40c0 8 31 10 31 28v128q0 14-12 14H19q-12 0-12-14V90c0-18 31-20 31-28z','M40 22h20v38c0 10 33 20 33 66 0 42-8 74-16 92q-4 14-13 14H36q-9 0-13-14C15 200 7 168 7 126c0-46 33-56 33-66z'];
+const TONE=['#8b867a','#5a564e','#b7b2a4','#77736a'];
+let uid=0;
+const bottle=b=>{const h=hash(b.n),s=h%5,c=TONE[(h>>3)%4],id='b'+uid++,dark=(h>>5)%3==0,lb=dark?'#1a1816':'#f7f4e8',lk=dark?'#f7f4e8':'#1a1816',W=s==2?54:66,L=[''];
+ for(const t of b.n.replace(/ • /g,' ').split(' ')){const j=(L[L.length-1]+' '+t).trim();j.length>11&&L[L.length-1]?L.push(t):L[L.length-1]=j}if(L.length>6)L.length=6;
+ const fs=Math.min(15,W/Math.max(...L.map(t=>t.length))/.54,66/L.length/1.02);
+ return`<svg viewBox="0 0 100 238" aria-hidden="true"><g class="bd" stroke="#1a1816" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g class="ar" fill="none"><path d="M14 150Q-22 150-16 116" stroke-width="6"/><path d="M86 150Q124 154 118 120" stroke-width="6"/><path d="M-24 116q-8-14 4-18q10-10 16 2q10 8 0 18q-10 8-20-2zM110 118q-8-14 4-18q10-10 16 2q10 8 0 18q-10 8-20-2z" fill="#f7f4e8" stroke-width="4"/></g><clipPath id="${id}"><path d="${SH[s]}"/></clipPath><path d="${SH[s]}" fill="${c}"/><g clip-path="url(#${id})" stroke="none"><path d="M70 0H100V240H64Q84 150 70 0Z" fill="#1a1816" opacity=".3"/><rect y="130" width="100" height="78" fill="${lb}"/><path d="M0 130H100M0 208H100" stroke="#1a1816" stroke-width="4"/><g fill="${lk}" text-anchor="middle" font-family="Spicy Rice,Arial Black,sans-serif" font-size="${fs.toFixed(1)}">${L.map((t,i)=>`<text x="50" y="${(169+fs*.34+(i-(L.length-1)/2)*fs*1.02).toFixed(1)}">${esc(t)}</text>`).join('')}</g></g><path d="M24 ${s==4?150:114}V126M24 214V220" stroke="#f7f4e8" stroke-width="4"/><path d="${SH[s]}" fill="none"/>
+ ${s>2?'<path d="M35 4H65V24H35Z" fill="#d8d3c4"/>':'<path d="M36 4H64V26Q60 34 56 28Q51 40 46 29Q41 36 36 27Z" fill="#2a2724"/>'}
+ <g class="zz" fill="none" stroke-width="4"><path d="M34 102q6 6 12 0M54 102q6 6 12 0M46 116h8"/></g>
+ <g class="wk"><ellipse cx="40" cy="96" rx="9" ry="13" fill="#f7f4e8" stroke-width="3.500"/><ellipse cx="60" cy="96" rx="9" ry="13" fill="#f7f4e8" stroke-width="3.500"/><path d="M40 100L34 94A6 9 0 1 0 43 91ZM60 100L54 94A6 9 0 1 0 63 91Z" fill="#1a1816" stroke="none"/><path d="M34 115Q50 130 66 115" fill="none" stroke-width="4"/></g></g></svg>`};
+
+// scenery
+let seed=11;const R=(a,b)=>{seed=seed*16807%2147483647;return a+seed/2147483647*(b-a)};
+const puffs=(y,r,f)=>{let d=`M-40 1000V${y}`;for(let x=-40;x<1650;){const w=R(r*1.2,r*2.1);d+=`a${w*.55} ${w*.55} 0 0 1 ${w} 0`;x+=w}return`<path d="${d}V1000Z" fill="${f}"/>`};
+const tree=(x,y,k,f)=>`<g transform="translate(${x} ${y}) scale(${f*k} ${k})"><path d="M-34 0Q-14-40-18-130Q-20-190-60-220L-44-236Q-10-216 0-180Q10-226 56-250L68-232Q22-200 20-130Q20-40 44 0Z" fill="#5a564e"/><path d="M-150-230a56 56 0 0 1 24-96a74 74 0 0 1 116-56a78 78 0 0 1 126 40a62 62 0 0 1 26 112q-40 40-86 10q-40 34-82 4q-46 30-124-14z" fill="#77736a"/><path d="M-96-290q14-24 40-22M8-322q24-14 46 4M70-262q20-2 30-18" fill="none"/><path d="M-120-216v44M-96-208v62M-70-204v36M66-210v50M92-218v70M116-226v40" fill="none" stroke-width="5"/></g>`;
+const scene=`<g stroke="#1a1816" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g fill="#f7f4e8" stroke-width="5"><path d="M180 300q-34-6-22-34q10-22 36-14q14-36 54-24q30-24 58 6q40-6 40 32q0 30-34 34z"/><path d="M1240 250q-34-6-22-34q10-22 36-14q14-36 54-24q30-24 58 6q40-6 40 32q0 30-34 34z"/></g>
+${Array.from({length:26},()=>{const x=R(0,1600)|0,y=R(20,420)|0,k=R(4,9);return x>440&&x<1160&&y<330||y>200&&y<320&&(x<440||x>1180)?'':`<path d="M${x} ${y-k}V${y+k}M${x-k} ${y}H${x+k}" stroke-width="3"/>`}).join('')}
+<path d="M-20 740Q200 560 480 690T960 660T1640 700V1000H-20Z" fill="#b7b2a4"/>${puffs(770,60,'#a09b8d')}
+<path d="M-20 430Q240 520 560 440Q800 520 1080 440Q1360 520 1640 430" fill="none" stroke-width="3"/><path d="M560 800V416M516 446H604M1080 800V416M1036 446H1124" fill="none" stroke-width="10"/>
+${tree(120,830,1.25,1)}${tree(1480,830,1.25,-1)}
+<path d="M-20 815Q400 790 800 810T1620 805V1000H-20Z" fill="#8b867a"/><path d="M-20 905H1620V1010H-20Z" fill="#3b3833"/><path d="M0 982H1600" stroke="#f7f4e8" stroke-width="9" stroke-dasharray="100 70" stroke-linecap="butt"/>
+${Array.from({length:46},()=>{const x=R(0,1600)|0,y=R(836,890)|0;return`<path d="M${x-8} ${y}l-5-14M${x} ${y}v-19M${x+8} ${y}l6-13" stroke-width="3.500"/>`}).join('')}</g>`;
+$('land').innerHTML=$('wild').innerHTML=scene;
+$('rig').innerHTML=`<ellipse cx="440" cy="470" rx="420" ry="13" fill="#1a1816" opacity=".5"/><g stroke="#1a1816" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><g fill="#f7f4e8"><circle class="puff" cx="856" cy="396" r="22"/><circle class="puff" cx="856" cy="396" r="22"/></g><path d="M780 404H846" stroke-width="13"/>
+<g class="jig"><g fill="#8b867a"><path d="M592 200V96q34-22 68 0V200Z"/><path d="M592 126h68M592 168h68" stroke-width="6"/><path d="M684 210V120q44-24 88 0V210Z" fill="#b7b2a4"/><path d="M684 146h88M684 188h88" stroke-width="6"/></g><text x="626" y="156" text-anchor="middle" font-family="Spicy Rice,Arial Black" font-size="28" fill="#1a1816" stroke="none">XXX</text>
+<path d="M560 200H820V372H560Z" fill="#2a2724"/>${[206,260,314].map(y=>`<path d="M556 ${y}H824V${y+36}H556Z" fill="#b7b2a4"/>`).join('')}${[562,640,718,796].map(x=>`<path d="M${x} 186H${x+22}V376H${x}Z" fill="#d8d3c4"/><circle cx="${x+11}" cy="224" r="3"/><circle cx="${x+11}" cy="332" r="3"/>`).join('')}
+<path d="M70 384H838V412H70Z" fill="#2a2724"/>
+<path d="M332 390V188Q330 60 436 54Q540 50 552 150V390Z" fill="#77736a"/><path d="M366 196Q362 96 436 92Q512 90 514 160V196Z" fill="#f7f4e8"/><path d="M398 180L424 108M430 180L448 122" stroke-width="6"/><path d="M344 118L298 142" fill="none" stroke-width="14"/><path d="M346 210V388M346 210H532" fill="none" stroke-width="5"/><path d="M500 236h26" stroke-width="12"/>
+<g text-anchor="middle" fill="#f7f4e8" stroke="none" font-family="Spicy Rice,Arial Black"><text x="440" y="296" font-size="38">Honest</text><text x="440" y="334" font-size="38">Produce</text></g>
+<path d="M86 392Q56 214 150 200L340 184V392Z" fill="#8b867a"/><path d="M196 236V300M224 232V300M252 230V300" stroke-width="9"/><path d="M150 200Q230 176 340 184" fill="none"/>
+<path d="M92 380Q44 330 62 262Q76 210 126 206Q92 262 118 380Z" fill="#f7f4e8"/><path d="M66 290L108 288M66 322L108 320M78 352L112 350M78 256L112 256" stroke-width="5"/><path d="M118 204q-4-26 14-32q12 12 6 30z" fill="#f7f4e8"/>
+<path d="M38 404Q40 262 190 262Q316 266 338 384H560V412H306Q290 322 190 322Q100 324 92 412Q38 424 38 404Z" fill="#3b3833"/><path d="M580 400Q592 282 690 282Q788 282 800 400H766Q750 326 690 326Q630 326 614 400Z" fill="#3b3833"/><path d="M78 336Q104 286 176 280" stroke="#f7f4e8" stroke-width="6" fill="none"/>
+<path d="M22 388Q14 410 36 412L92 408" fill="none" stroke-width="16"/><ellipse cx="128" cy="258" rx="38" ry="46" fill="#f7f4e8"/><path d="M118 270L92 254A24 34 0 1 0 128 236Z" fill="#1a1816" stroke="none"/><path d="M88 220Q126 196 168 224" fill="none" stroke-width="10"/></g>
+${[190,690].map(x=>`<g class="wh"><circle cx="${x}" cy="400" r="68" fill="#2a2724"/><circle cx="${x}" cy="400" r="38" fill="#f7f4e8"/><path d="M${x} 366V434M${x-34} 400H${x+34}M${x-24} 376L${x+24} 424M${x+24} 376L${x-24} 424" stroke-width="5"/><circle cx="${x}" cy="400" r="12" fill="#77736a"/></g>`).join('')}</g>`;
+{const c=$('gr'),g=c.getContext('2d'),d=g.createImageData(300,300);for(let i=0;i<d.data.length;i+=4){const v=Math.random();d.data[i]=d.data[i+1]=d.data[i+2]=v<.5?20:250;d.data[i+3]=Math.abs(v-.5)*52}g.putImageData(d,0,0);g.fillStyle='#f7f4e8cc';for(let i=0;i<5;i++)g.fillRect(Math.random()*300,Math.random()*300,1.5,2)}
+
+// the truck
+let list=[],at=0,crate=0,mine=new Set();try{mine=new Set(JSON.parse(localStorage.getItem('mapacheList2')||'[]'))}catch{}
+const pats=['Psst! Lookin’ for whiskey?','Keep your voice down, see?','Eggs? What eggs?','No, I don’t have a card.','You weren’t followed, were ya?'];let pat=0;
+$('coon').onclick=()=>$('say1').textContent=pats[++pat%pats.length];
+const line=b=>b.v!=null?`Rated ${Math.round(b.r)}, ${deal(b)}`:b.c?`Only ${b.c} review${b.c>1?'s':''}`:'No reviews found';
+const pal=i=>i.g=='full'?pick(i,['That’s the whole order.','Just what you asked for.','Made for ya. Practically.']):i.g=='likely'?pick(i,['Should fit. Can’t swear to it.','I got a hunch on this one.']):`Close. No ${low(i.missing[0]).split(/,| and /)[0]} notes, though.`;
+const mark=()=>{const b=list[at];[...$('shelf').children].forEach((e,i)=>{e.classList.toggle('on',i==at);if(Math.abs(i-at)<7&&!e.firstChild)e.innerHTML=bottle(list[i])});
+ $('when').textContent=!pulled?'':M?[list.length?`${at+1} of ${list.length}, not ranked`:'',leftOut(M)].filter(Boolean).join('. ')+'.':`Website prices from ${pulled}`;$('prev').disabled=at<=0;$('next').disabled=at>=list.length-1;$('tag').disabled=!b&&!M;
+ $('tag').innerHTML=b?`<b>${esc(b.n)}</b><span class="p"><i>${esc(b.s[0][0])}</i>${usd(b.p)}</span><small>${M?`${GR[M.L[at].g]}<br><span class="w">${esc(why(M.L[at]))}</span>`:b.v!=null?`Rated ${Math.round(b.r)}<br>${deal(b)[0].toUpperCase()+deal(b).slice(1)}`:line(b)}</small>`:B.length?'<b>Nothing fits all that</b><small>Tap here to change your picks.</small>':'Unloading the truck…'};
+const slide=i=>{const e=$('shelf').children[i];if(e)$('shelf').scrollTo({left:e.offsetLeft+e.offsetWidth/2-$('shelf').clientWidth/2,behavior:calm.matches?'auto':'smooth'})};
+const load=i=>{if(i==5&&!picked())i=0;crate=i;const c=CR[i];at=0;M=null;
+ if(i==5){M=match();const by=new Map(B.map(b=>[b.id,b]));M.L=M.L.filter(x=>by.has(x.id));list=M.L.map(x=>by.get(x.id))}
+ else list=B.filter(b=>b.v!=null&&c[1](b)).sort((a,b)=>i==4?b.r-a.r:w(b)-w(a)).slice(0,20);
+ $('truck').classList.toggle('floor',i==4);[...$('crates').children].forEach((e,j)=>e.setAttribute('aria-pressed',j==i));
+ const s=$('shelf');s.className='';s.innerHTML=list.map((b,j)=>`<button style="--i:${Math.min(j,5)}" aria-label="${esc(b.n)}"></button>`).join('');s.scrollLeft=0;void s.offsetWidth;s.className='pop';$('say2').textContent=M?(list.length?`Got ${list.length} for ya.`:'Tough order, pal.'):c[2];mark()};
+$('crates').innerHTML=CR.map(c=>`<button class="${c[1]?'':'you'}">${c[0]}</button>`).join('');
+[...$('crates').children].forEach((e,i)=>e.onclick=()=>i==5&&(crate==5||!picked())?location.hash='ask':load(i));
+$('shelf').onscroll=()=>{const s=$('shelf'),w=s.firstElementChild?.offsetWidth;if(!w)return;const i=Math.max(0,Math.min(list.length-1,Math.round(s.scrollLeft/w)));if(i!=at){at=i;mark();$('say2').textContent=M?pal(M.L[i]):quip(list[i])}};
+$('shelf').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...$('shelf').children].indexOf(b);i==at?open(list[i]):slide(i)};
+$('shelf').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();slide(Math.max(0,Math.min(list.length-1,at+d)))}};
+$('prev').onclick=()=>slide(at-1);$('next').onclick=()=>slide(at+1);$('tag').onclick=()=>list[at]?open(list[at]):M&&(location.hash='ask');
+const taste=b=>{const e=T.bottles[b.id]||{},f=Object.values(e.f||{}).flat(),i=M&&page=='truck'&&M.L.find(x=>x.id==b.id),X=[];
+ if(i)for(const y of i.why)X.push(y.words?`${FL[y.flavor]}: noted as ${esc(y.words.join(', '))}`:`${FL[y.flavor]}: likely, from the ${esc(y.likely)}`);
+ if(i&&i.missing.length)X.push(`Not in the notes: ${i.missing.map(low).join(', ')}`);
+ if(f.length)X.push(`${i?'All the notes':'Notes'}: ${esc([...new Set(f)].join(', '))}`);
+ if(e.src)X.push(`Tasting notes from ${esc(e.src.join(' and '))}`);if(e.rt)X.push(`Recipe: ${esc(e.rt)}`);
+ return`<div class="taste"><h3>${i?'Why it’s here':'How it tastes'}</h3>${(X.length?X:['No tasting notes found for this one.']).map(x=>`<p>${x}</p>`).join('')}</div>`};
+const open=b=>{const d=$('dlg'),r=(a,c)=>`<dt>${a}</dt><dd>${c}</dd>`;
+ d.innerHTML=`<button id="x" aria-label="Close">×</button><h2 id="dh">${esc(b.n)}</h2><div class="two on">${bottle(b)}<dl>${b.s.map(s=>r(esc(s[0]),usd(s[1]))).join('')}${b.v!=null?r('Rating',b.r.toFixed(1)+' of 100')+r('Reviews',b.c)+r('Value',(b.v>0?'+':b.v<0?'−':'')+Math.abs(b.v).toFixed(1)):b.c?r('Average',b.raw+' of 100')+r('Reviews',b.c+', too few to rank'):r('Rating','No reviews found')}${b.pf?r('Proof',b.pf):''}${r('Size',esc(b.z))}</dl></div>
+ <div class="quote"><svg viewBox="-200 -254 400 400" aria-hidden="true"><use href="#head"/></svg><p class="say">${quip(b)}</p></div>${taste(b)}<div class="act"><button class="btn" id="keep"></button>${/^https:\/\//.test(b.u||'')?`<a class="btn" href="${esc(b.u)}" target="_blank" rel="noopener">See it at ${esc(b.s[0][0])}</a>`:''}</div><p class="tiny">${b.note?esc(b.note)+'. ':''}${b.v!=null?'Value is how many points the rating sits above or below what’s typical for '+b.k.toLowerCase().replace('scotch','Scotch')+' at this price. '+(b.k=='Scotch'?'Scotch reviewers tend to favor smoky bottles. ':''):''}Website prices from ${pulled}. Shelf tags can differ.</p>`;
+ const k=()=>$('keep').textContent=mine.has(b.id)?'Take off my list':'Add to my list';k();$('keep').onclick=()=>{mine.has(b.id)?mine.delete(b.id):mine.add(b.id);try{localStorage.setItem('mapacheList2',JSON.stringify([...mine]))}catch{}k();if(!$('pages').hidden)rows()};$('x').onclick=()=>d.close();if(!d.open)d.showModal();d.scrollTop=0};
+$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+
+// what are you after?
+const chips=()=>{for(const k in OPT)$('c-'+k).innerHTML=Object.entries(OPT[k]).map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${k=='minAge'?P.minAge==v:P[k].includes(v)}">${t}</button>`).join('');tally()};
+const tally=()=>{const m=match(),n=m.L.length,c=g=>m.L.filter(x=>x.g==g).length,o=leftOut(m);$('pour').disabled=!B.length;
+ $('pour').textContent=!picked()?'Pick something':n?`Show me ${n}`:'Nothing fits';
+ $('left').textContent=!picked()?'Tap as many as you like.':[n&&P.flavors.length?[c('full')&&`${c('full')} ${P.flavors.length>1?'have it all':'noted for it'}`,c('likely')&&`${c('likely')} likely`,c('some')&&`${c('some')} have some of it`].filter(Boolean).join(', '):n?`${n} fit`:'Try fewer picks',o].filter(Boolean).join('. ')+'.'};
+$('ask').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const{k,v}=b.dataset;
+ if(k=='minAge')P.minAge=P.minAge==v?0:+v;else{P[k]=P[k].includes(v)?P[k].filter(x=>x!=v):[...P[k],v];const o={flavors:'avoid',avoid:'flavors'}[k];if(o)P[o]=P[o].filter(x=>x!=v)}
+ try{localStorage.setItem('banditPick',JSON.stringify(P))}catch{}
+ document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k=='minAge'?P.minAge==x.dataset.v:P[x.dataset.k].includes(x.dataset.v)));tally()});
+$('wipe').onclick=()=>{P=NONE();try{localStorage.removeItem('banditPick')}catch{}chips()};
+$('pour').onclick=()=>{if(picked()&&match().L.length){crate=5;location.hash='truck'}};
+$('pick-more').open=!!(P.avoid.length||P.recipe.length||P.cask.length||P.minAge);
+
+// search and list
+let page='truck',shown=30,found=[];
+const flat=s=>s.normalize('NFD').replace(/[\u0300-\u036f’'.]/g,'').toLowerCase();
+const rows=()=>{const my=page=='list',q=flat($('q').value).split(/\s+/).filter(Boolean),k=$('kind').value,st=my?'':$('store').value,m=+$('max').value,s=$('sort').value,pr=b=>cheap(b,st)[1];
+ found=B.filter(b=>my?mine.has(b.id):q.every(t=>flat(b.n).includes(t))&&(!k||b.k==k)&&(!st||cheap(b,st))&&(!m||pr(b)<=m)).sort((a,b)=>s=='p'?pr(a)-pr(b):s=='r'?(b.r??-1)-(a.r??-1)||pr(a)-pr(b):w(b)-w(a)||pr(a)-pr(b));
+ $('rows').innerHTML=found.slice(0,shown).map(b=>{const c=cheap(b,st);return`<li><button data-id="${b.id}">${bottle(b)}<b>${esc(b.n)}</b><span class="p">${usd(c[1])}</span><small>${b.k}. ${line(b)}.<br>${esc(c[0])}${b.s.length>1?', also '+b.s.filter(x=>x!=c).map(x=>esc(x[0])+' '+usd(x[1])).join(', '):''}</small></button></li>`}).join('');
+ $('more').hidden=found.length<=shown;
+ $('note').textContent=!B.length?'Unloading the truck…':found.length?`${found.length} bottle${found.length>1?'s':''}. Website prices from ${pulled}.`:my?'Nothing on your list yet. Tap a bottle in the truck, then Add to my list.':'Nothing like that in the truck. Try fewer words or a higher price.'};
+$('more').onclick=()=>{shown+=30;rows()};
+$('rows').onclick=e=>{const b=e.target.closest('button');if(b)open(B.find(x=>x.id==b.dataset.id))};
+for(const i of['q','kind','store','max','sort'])$(i).addEventListener('input',()=>{shown=30;rows()});
+addEventListener('claude:export',e=>e.detail.setRows('#rows',found.map(b=>({Bottle:b.n,Kind:b.k,Prices:b.s.map(s=>s[0]+' '+usd(s[1])).join('; '),Rating:b.r??'',Reviews:b.c??0,'Value points':b.v??'',Link:b.u,'On my list':mine.has(b.id)?'Yes':''}))));
+
+const NAV=[['truck','Truck'],['ask','My taste'],['search','Search'],['list','My list']];
+document.querySelectorAll('.nav').forEach(n=>{n.innerHTML=NAV.map(a=>`<button data-p="${a[0]}">${a[1]}</button>`).join('');n.onclick=e=>{const p=e.target.dataset.p;if(p)location.hash=p}});
+// the iris: old cartoons open and close on a circle
+const iris=(el,out,x='50%',y='50%')=>calm.matches||!el.animate?Promise.resolve():el.animate([{clipPath:`circle(0% at ${x} ${y})`},{clipPath:`circle(12% at ${x} ${y})`,offset:.35},{clipPath:`circle(150% at ${x} ${y})`}],{duration:out?620:900,direction:out?'reverse':'normal',easing:'ease-in',fill:out?'forwards':'none'}).finished;
+let now='';
+const show=()=>{const h=location.hash.slice(1),p=NAV.some(a=>a[0]==h)?h:'road';page=p;$('road').hidden=p!='road';$('bed').hidden=p!='truck';$('ask').hidden=p!='ask';$('pages').hidden=p!='search'&&p!='list';
+ document.querySelectorAll('.nav button').forEach(b=>b.dataset.p==p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(p=='road'&&now!='road')iris($('road'),0,'62%','60%');if(p=='truck'){if(now=='road')iris($('bed'),0,'50%','25%');load(crate)}
+ if(p=='ask')chips();if(p=='search'||p=='list'){$('ph').textContent=p=='list'?'My list':'Search the truck';$('tools').hidden=p=='list';shown=30;$('scroll').scrollTop=0;rows()}now=p};
+$('go').onclick=async()=>{const c=$('coon').getBoundingClientRect(),r=$('road');await iris(r,1,c.left+c.width*.54+'px',c.top+c.height*.3+'px');location.hash='truck';setTimeout(()=>r.getAnimations().forEach(a=>a.cancel()),60)};
+$('back').onclick=()=>location.hash='road';
+addEventListener('hashchange',show);show();
+Promise.all(['bottles.json','flavors.json'].map(f=>fetch(f).then(r=>r.json()))).then(([d,t])=>{B=d.bottles;T=t;const[y,m,a]=d.pulled.split('-').map(Number);pulled=new Date(y,m-1,a).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});if(page!='road')show()}).catch(()=>{$('tag').innerHTML='<b>The truck won’t open</b><small>Reload the page to try again.</small>'});
+}</script></body></html>
