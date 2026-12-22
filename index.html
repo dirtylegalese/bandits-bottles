@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="ledger" content="">
+<meta name="ledger" content="https://script.google.com/macros/s/AKfycbxm5pNMr5Fuc_wE2ZUDPTAoORStEbX8YtjqzzyN91-WiShkcSu5UZruMavB1JwGYwU9/exec">
 <meta name="theme-color" content="#0d0c0a">
 
 <style>
@@ -187,35 +187,35 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;font:400 17px/1.3 var(--
 .act{display:grid;gap:8px;margin-top:16px}.act a{display:grid;place-items:center;text-decoration:none;text-align:center}
 .tiny{font-size:14.500px;margin-top:12px;line-height:1.4}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
-/* The ledger: Bandit's black book, open on the running board */
-#ledger{background:var(--mid);display:flex;flex-direction:column}
-#ledger main{flex:1;overflow-y:auto;padding:14px max(10px,calc(50vw - 340px)) 26px}
-#ledger .host{padding:0 6px}
-.book{border:5px solid var(--ink);border-radius:14px;background:var(--coal);padding:9px 9px 13px 22px;box-shadow:0 7px 0 var(--ink);position:relative}
-.book:before{content:"";position:absolute;left:7px;top:16px;bottom:16px;width:8px;background:repeating-linear-gradient(var(--fog) 0 12px,#0000 12px 26px);border-radius:4px}
-.leaf{background:linear-gradient(90deg,#0000 47px,var(--fog) 47px 49px,#0000 49px 52px,var(--fog) 52px 54px,#0000 54px),var(--white);border:4px solid var(--ink);border-radius:4px 10px 10px 4px;box-shadow:0 4px 0 -1px var(--fog),0 8px 0 -4px var(--ink);padding:0}
-.lhead{background:var(--white);border-bottom:4px solid var(--ink);padding:14px;border-radius:0 7px 0 0}.lhead>p{font-size:17px}.lhead .btn{width:100%;margin-top:12px}
-#told{font-weight:900;margin-top:12px}#told:empty{display:none}
-#pen{display:grid;gap:12px;margin-top:12px;padding-top:12px;border-top:4px solid var(--ink);scroll-margin-top:8px}
-#pen label{font-weight:900}#pen input,#pen select{display:block;width:100%;height:50px;margin-top:3px;padding:0 12px;border:4px solid var(--ink);border-radius:12px;background:var(--white);font-size:17px}#pen input::placeholder{color:var(--ash)}
-.duo{display:flex;flex-wrap:wrap;align-items:end;gap:10px}.duo label{flex:1 1 7.5em}.duo label:first-child{flex:2 1 11em}
-.opt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 12px;width:100%;min-height:54px;margin-top:7px;padding:6px 12px;text-align:start;align-items:center;border:4px solid var(--ink);border-radius:12px;background:var(--white)}
-.opt svg{height:60px;width:32px;grid-row:1/3}.opt b{font-weight:900;line-height:1.15;align-self:end;overflow-wrap:anywhere}.opt span{font-size:15px;align-self:start}.opt.none{grid-template-columns:1fr}
-.opt[aria-pressed=true]{background:var(--ink);color:var(--white)}
-#marks{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:5px}#marks button{min-height:0;height:auto;align-self:center;border:0;background:none;padding:3px;border-radius:50%;opacity:.5}#marks button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 4px var(--ink)}#marks svg{width:100%;height:auto}
-#pen .btn{margin:0}.acts{display:flex;flex-wrap:wrap;gap:12px 10px}.acts .btn{flex:1 0 auto}#perr{font-weight:900}#perr:empty{display:none}
-#pgo{white-space:nowrap;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:9px}#pgo svg{width:34px}
-#ents{list-style:none;margin:0;padding:0}.ent{display:grid;grid-template-columns:minmax(0,1fr) 84px;align-items:center;gap:0 6px;border-bottom:3px solid var(--fog);padding:9px 6px 9px 5px}.ent:last-child{border:0}
-.lot{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 18px;border:0;background:none;padding:0;text-align:start;min-height:88px;align-content:center}
-.lot svg{height:86px;width:38px;grid-row:1/3;align-self:center;overflow:visible}.lot b{font:400 19px/1.1 var(--big);align-self:end;overflow-wrap:anywhere}.lot span{font-size:16px;line-height:1.3;padding-top:3px;overflow-wrap:anywhere}
-.ent.top h3{grid-column:1/3;font:400 25px/1 var(--big);text-align:center;margin:-9px -6px 10px -5px;padding:6px 0 10px;background:var(--ink);color:var(--white)}
-.mk{border:0;background:none;padding:4px 0;min-height:84px;display:grid;justify-items:center;align-content:center}.mk b{font-weight:900;font-size:16px;line-height:1.2}.mk small{font-size:14px;line-height:1.15}
-.pile{display:flex;flex-direction:row-reverse;justify-content:center}.stp{width:44px;height:44px;flex:none}.pile svg+svg{margin-right:-24px}.pile svg:nth-child(2){rotate:-14deg}.pile svg:nth-child(3){rotate:11deg}.stp.ghost{opacity:.4}
-.hot{animation:thump .4s cubic-bezier(.3,1.4,.5,1)}@keyframes thump{0%{scale:2.4;opacity:0;rotate:-24deg}55%{scale:.84;opacity:1}}
-#blank{background:var(--white);border-radius:0 0 7px 0;padding:20px 14px 22px;text-align:center}#blank h3{font:400 24px/1.1 var(--big);margin:0 0 6px}#blank .btn{margin-top:12px}
-#vouch{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin-top:14px;padding:6px 14px;border:4px solid var(--ink);border-radius:14px;background:var(--white);text-align:start}#vouch .pile{flex:none}#vouch b{display:block;font:400 19px/1.1 var(--big)}#vouch small{font-size:16px;line-height:1.25}
-.fineprint{padding:18px 6px 0;font-size:15px;line-height:1.35;max-width:62ch;color:var(--ink)}
-
+/* The ledger: Bandit's black book, a ruled page with a red-ink margin gone gray */
+#ledger main{flex:1;overflow-y:auto;padding:14px max(8px,calc(50vw - 370px)) 24px}
+nav{flex-wrap:wrap}nav button{min-width:max-content}
+#ledger .host{padding:0 8px;display:flex;flex-wrap:wrap}#ledger .host img{flex:none;width:clamp(84px,28vw,132px)}#ledger .host h2{flex:1 1 0;min-width:min-content}
+#ledger .host h2{color:var(--white);text-shadow:0 2px 0 #000}
+.lhead>p{font:400 17px/1.4 var(--type)}.lhead .btn{width:100%;margin-top:12px}
+#told{margin-top:12px}#told:empty{display:none}
+#pen{display:grid;gap:14px;margin-top:14px;padding-top:14px;border-top:2px solid var(--ink);scroll-margin-top:8px}
+#pen label{font-size:15px;font-weight:700}#pen input,#pen select{display:block;width:100%;min-height:50px;margin-top:2px;padding:6px 10px 2px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:#fff6da66;font:400 17px/1.2 var(--type)}#pen input::placeholder{color:var(--ash);opacity:1}
+.sheet :focus-visible,#vouch:focus-visible{outline-color:var(--ink)}
+.duo{display:flex;flex-wrap:wrap;align-items:end;gap:14px}.duo label{flex:1 1 7.5em}.duo label:first-child{flex:2 1 11em}
+.opt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;width:100%;min-height:54px;padding:8px 12px 8px 6px;text-align:start;align-items:center;border:0;border-bottom:1px dashed #1c1411aa;background:none center/100% 100% no-repeat}
+.opt>svg{height:64px;width:32px;grid-row:1/3}.opt b{font:400 18px/1.12 var(--big);align-self:end;overflow-wrap:anywhere}.opt span{font:400 15px/1.3 var(--type);align-self:start;padding-top:3px;overflow-wrap:anywhere}.opt.none{grid-template-columns:1fr;padding-inline:14px}
+.opt[aria-pressed=true]{background-image:url(art/ring.webp);padding-inline:20px}
+#marks{display:grid;grid-template-columns:repeat(8,minmax(0,52px));justify-content:space-between;gap:2px;margin-top:5px}#marks button{border:0;background:none;padding:3px;min-height:44px;display:grid;place-items:center;opacity:.45}#marks button[aria-pressed=true]{opacity:1;box-shadow:0 5px 0 -1px var(--ink)}#marks svg{width:100%;height:auto}
+#pen .btn{margin:0;width:auto}.acts{display:flex;flex-wrap:wrap;gap:8px 10px}.acts .btn{flex:1 0 auto;max-width:100%}#perr{font-weight:700}#perr:empty,#verr:empty{display:none}
+#pgo{display:flex;align-items:center;justify-content:center;gap:9px}#pgo svg{width:32px;height:32px}
+#ents{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--ink)}#ents:empty{display:none}
+.ent{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,auto);align-items:center;gap:0 8px;border-bottom:1px dashed #1c1411aa;padding:9px 0}
+.lot{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;border:0;background:none;padding:0;text-align:start;min-height:88px;align-content:center}
+.lot>svg{height:88px;width:40px;grid-row:1/3;align-self:center}.lot b{font:400 19px/1.12 var(--big);align-self:end;overflow-wrap:anywhere}.lot span{font:400 15px/1.35 var(--type);padding-top:4px;overflow-wrap:anywhere}
+.ent.best h3{grid-column:1/3;font:400 clamp(25px,7.5vw,36px)/1 var(--big);text-align:center;text-shadow:1.5px 2px 0 #b3ab99;padding:8px 0 10px}
+.mk{border:0;background:none;padding:4px 0;min-height:84px;display:grid;justify-items:center;align-content:center;text-align:center}.mk b{font-weight:700;font-size:16px;line-height:1.2}.mk small{font-size:14px;line-height:1.2}
+.pile{display:flex;flex-direction:row-reverse;justify-content:center;flex:none}.stp{width:44px;height:44px;flex:none}.pile svg+svg{margin-right:-24px}.pile svg:nth-child(2){rotate:-14deg}.pile svg:nth-child(3){rotate:11deg}.stp.ghost{opacity:.4}
+.hot{animation:thump .4s steps(5)}@keyframes thump{0%{scale:2.4;opacity:0;rotate:-24deg}55%{scale:.84;opacity:1}}
+#blank{padding:20px 4px 6px;text-align:center}#blank h3{font:400 24px/1.1 var(--big);margin:0 0 6px}#blank p{font:400 16px/1.4 var(--type)}#blank .btn{margin-top:12px}
+#vouch{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin-top:14px;padding:10px 4px;border:0;border-block:2px solid var(--ink);background:none;color:var(--ink);text-align:start}#vouch b{display:block;font:400 20px/1.1 var(--big)}#vouch small{display:block;font:400 15px/1.35 var(--type);padding-top:3px}
+.fineprint{padding:16px 8px 0;font-size:15px;line-height:1.4;max-width:62ch;margin:0 auto;color:#e4dcc9}
+@media(max-width:350px){.lot{grid-template-columns:32px minmax(0,1fr);gap:0 10px}.lot>svg{width:32px;height:72px}.ent{grid-template-columns:minmax(0,1fr) minmax(74px,auto)}}
 </style></head><body>
 <section id="road" aria-label="The roadside">
  <div id="name"><h1><img src="art/title.webp" width="1100" height="695" alt="Bandit’s Bottles"></h1><p><img src="art/ribbon.webp" width="900" height="124" alt="Back-road whiskey, Victoria, Texas"></p></div>
@@ -270,9 +270,9 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;font:400 17px/1.3 var(--
  <div class="pick"><label>Kind<select id="kind"><option value="">All whiskey</option><option>Bourbon</option><option>Rye</option><option>Scotch</option></select></label><label>Store<select id="store"><option value="">All stores</option><option>Spec's</option><option>Twin Liquors</option><option>Zipps</option></select></label><label>Up to<select id="max"><option value="0">Any price</option><option value="20">$20</option><option value="30">$30</option><option value="50">$50</option><option value="75">$75</option><option value="100">$100</option><option value="150">$150</option></select></label><label>Sort by<select id="sort"><option value="v">Best value</option><option value="r">Rating</option><option value="p">Low price</option></select></label></div></div>
  <p class="quiet" id="note"></p><ul id="rows"></ul><button class="btn" id="more" hidden>Show more</button></div></main><nav class="nav"></nav></section>
 <section id="ledger" aria-label="The ledger" hidden><main id="lscroll"><div class="host"><img src="art/mug.webp" width="330" height="330" alt=""><h2>Who’s vouchin’ for what?</h2></div>
- <div class="book"><div class="leaf"><div class="lhead"><p>Drink somethin’ worth a second glass? Write it down and put your mark by it. Most marks goes on top.</p><button class="btn" id="write">Write in the ledger</button>
- <form id="pen" hidden autocomplete="off" novalidate><label>Which whiskey?<input id="pn" maxlength="90" placeholder="Like Wild Turkey 101" enterkeyhint="done" autocapitalize="words"></label><div class="duo"><label>Where’d ya get it?<select id="ps"><option value="">Pick a store</option><option value="0">Spec’s</option><option value="1">Twin Liquors</option><option value="2">Zipps</option><option value="3">Somewhere else</option></select></label><label>How much?<input id="pp" inputmode="decimal" maxlength="8" placeholder="$"></label></div><div id="sug" aria-live="polite"></div><div><b>Your mark</b><div id="marks" role="group" aria-label="Your mark"></div></div><p id="perr" role="alert"></p><div class="acts"><button type="button" class="btn" id="pno">Not now</button><button class="btn" id="pgo"></button></div></form><p id="told" role="status"></p></div>
- <ul id="ents"></ul><div id="blank"></div></div></div>
+ <div class="sheet leaf"><div class="lhead"><p>Drink somethin’ worth a second glass? Write it down and put your mark by it. Most marks goes on top.</p><button class="btn" id="write">Write in the ledger</button>
+ <form id="pen" hidden autocomplete="off" novalidate><label>Which whiskey?<input id="pn" maxlength="90" placeholder="Like Wild Turkey 101" enterkeyhint="done" autocapitalize="words"></label><div class="duo"><label>Where’d ya get it?<select id="ps"><option value="">Pick a store</option><option value="0">Spec’s</option><option value="1">Twin Liquors</option><option value="2">Zipps</option><option value="3">Somewhere else</option></select></label><label>How much?<input id="pp" inputmode="decimal" maxlength="8" placeholder="$"></label></div><div id="sug" aria-live="polite"></div><div><b>Your mark</b><div id="marks" role="group" aria-label="Your mark"></div></div><p id="perr" role="alert"></p><div class="acts"><button type="button" class="btn green" id="pno">Not now</button><button class="btn" id="pgo"></button></div></form><p id="told" role="status"></p></div>
+ <ul id="ents"></ul><div id="blank"></div></div>
  <p class="fineprint">Anyone can write in the ledger. It keeps the bottle, store, price, mark and time, plus a random code for your phone so you’re counted once per bottle. No names, no emails.</p></main><nav class="nav"></nav></section>
 
 <dialog id="dlg" aria-labelledby="dh"></dialog>
@@ -486,7 +486,7 @@ const entries=()=>{if(!leaf||!B.length)return[];const X=index(),M=new Map();
 const many=n=>`${n} mark${n==1?'':'s'}`,marked=b=>LEDGER&&HOME?entries().find(e=>e.id==b.id):null;
 const pile=(m,c)=>`<span class="pile">${m.slice(0,3).map((x,i)=>stp(x,i?'':c)).reverse().join('')}</span>`;
 const entry=(e,i)=>{const b=e.b,c=b&&cheap(b),n=b?b.n:e.n,top=i==0&&e.c>1,at=e.s==3?'somewhere else':'at '+(SHOP[e.s]||'a store');
- return`<li class="ent${top?' top':''}" data-e="${esc(e.id)}">${top?'<h3>Most wanted</h3>':''}<${b?`button data-id="${esc(b.id)}"`:'div'} class="lot">${bottle(b||{n:'?'})}<b>${esc(n)}</b><span>${b?`${usd(c[1])} at ${esc(c[0])}${b.v!=null?`<br>Rated ${Math.round(b.r)}, ${deal(b)}`:''}`:`${e.raw[0].startsWith('u:')?'Not in my truck. Found':'Gone from the truck. Last seen'} ${esc(at)}${e.p?', about $'+Math.round(e.p):''}.`}</span></${b?'button':'div'}>
+ return`<li class="ent${top?' best':''}" data-e="${esc(e.id)}">${top?'<h3>Most wanted</h3>':''}<${b?`button data-id="${esc(b.id)}"`:'div'} class="lot">${bottle(b||{n:'?'})}<b>${esc(n)}</b><span>${b?`${usd(c[1])} at ${esc(c[0])}${b.v!=null?`<br>Rated ${Math.round(b.r)}, ${deal(b)}`:''}`:`${e.raw[0].startsWith('u:')?'Not in my truck. Found':'Gone from the truck. Last seen'} ${esc(at)}${e.p?', about $'+Math.round(e.p):''}.`}</span></${b?'button':'div'}>
  <button class="mk" data-mk="${esc(e.id)}" aria-pressed="${e.mine}" aria-label="${e.mine?'Take my mark off':'Put my mark on'} ${esc(n)}. ${many(e.c)}"${busy.has(e.id)?' disabled':''}>${pile(e.m,fresh==e.id?'hot':'')}<b>${many(e.c)}</b><small>${e.mine?'Yours is on it':'Add yours'}</small></button></li>`};
 const pages=()=>{const E=HOME?entries():[];$('ents').innerHTML=E.map(entry).join('');$('write').hidden=!HOME||!$('pen').hidden;$('blank').hidden=!!E.length&&!torn;fresh='';
  $('blank').innerHTML=!HOME?'<h3>The book stays with the truck</h3><p>Read it and write in it at <a href="https://banditsbottles.bar/#ledger" target="_blank" rel="noopener">banditsbottles.bar</a>.</p>':torn?`<p>${E.length?'This is the ledger as you last saw it. The newest page wouldn’t open.':'The ledger wouldn’t open. Check your connection.'}</p><button class="btn" id="again">Try again</button>`:leaf&&B.length?'<h3>Not a mark in it</h3><p>Somebody’s gotta go first. Write down a bottle you’d buy again.</p>':'<p>Findin’ the right page…</p>'};
