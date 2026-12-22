@@ -102,6 +102,7 @@ section{position:absolute;inset:0;overflow:hidden}
 sup{font-size:.52em;vertical-align:baseline;position:relative;top:-.62em;margin-left:.08em;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
 #tag .w{order:2;flex:1 0 100%;font:400 15px/1.3 var(--type)}
 .fine{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.3;color:#e4dcc9}
+.lb{text-rendering:geometricPrecision} /* tiny labels keep the shape they were measured at */
 .crates{flex:none;width:min(100%,640px);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 5px;padding:2px 10px 8px}
 .crates button{min-height:52px;border:0;background:url(art/crates.webp) 0 0/200% 100%;padding:0 13%;font:400 min(3.750vw,15.5px)/1 var(--big);color:var(--ink);overflow:hidden}
 @media(max-width:559px){.crates button:nth-child(5){font-size:min(3.500vw,15px);line-height:.94;padding:0 24% 1px}}
@@ -111,6 +112,7 @@ nav button{position:relative;flex:1 1 auto;max-width:180px;padding:8px 2px 0;min
 nav button[aria-current=page]{color:var(--white)}
 nav button[aria-current=page]:before{content:"";position:absolute;left:50%;top:3px;width:14px;height:14px;margin-left:-7px;background:url(art/ball.webp) center/contain;animation:boing .42s cubic-bezier(.3,0,.6,1) infinite alternate}@keyframes boing{from{transform:translateY(2px) scaleY(.8)}to{transform:translateY(-9px)}}
 nav button:focus-visible{outline-offset:-5px}
+@media(max-width:559px){#tag{column-gap:6px}#tag small{font-size:15px}#tag .p i{font-size:12px;letter-spacing:.01em}}
 @media(max-width:389px){.card{grid-template-columns:42px minmax(0,1fr) 42px;padding-inline:6px}.arr:before{width:42px;height:32px}#tag{padding:9px 11px 8px 31px;column-gap:6px}#tag .p{font-size:29px}}
 .fine button{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px;margin:-13px 0;padding:0 16px}#about{padding:34px 26px 30px;overflow-y:auto}#about p{font-size:17px;line-height:1.45;margin-top:14px}#about .tiny{font-size:14px}
 @media(max-height:600px){.show{min-height:176px;flex-basis:176px}.bar{height:40px}.bar img{height:36px}.back{top:-2px}.card{padding-top:7px}#tag{min-height:80px;padding-block:6px}.crates button{min-height:44px}nav button{min-height:50px}.plank{min-height:40px;padding-block:6px 8px}}
@@ -308,11 +310,11 @@ nav{flex-wrap:wrap}nav button{min-width:max-content}
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-let B=[],pulled='';
+let B=[],pulled='',MOVED={}; // MOVED: ids of bottles since merged into another, and that other's id
 const usd=n=>'$'+Number(n).toFixed(2),big=n=>{const[a,b]=Number(n).toFixed(2).split('.');return`$${a}<sup>${b}</sup>`};
 // value = rating minus the rating typical at that price, worked out separately for each kind.
-// Scotch scores spread about 1.5 times wider than bourbon and rye, so w() evens them out for mixed lists.
-const w=b=>b.v==null?-99:b.v/(b.k=='Scotch'?1.5:1);
+// Scotch scores spread about 1.3 times wider than bourbon and rye, so w() evens them out for mixed lists.
+const w=b=>b.v==null?-99:b.v/(b.k=='Scotch'?1.3:1);
 const deal=b=>b.v==null?'':w(b)>=2?'standout value':w(b)>=1?'good value':w(b)>-1?'fair price':'pricey for its rating';
 const cheap=(b,s)=>b.s.filter(x=>!s||x[0]==s).sort((a,c)=>a[1]-c[1])[0];
 const CR=[['Bourbon',b=>b.k=='Bourbon','Bourbon! Best buys up front.'],['Rye',b=>b.k=='Rye','Rye. For folks with opinions.'],['Scotch',b=>b.k=='Scotch','Scotch! Came in by boat.'],['Under $30',b=>b.p<30,'Light wallet? No shame.'],['Secret stash',()=>1,'You never saw this.'],['Custom',null,'']];
@@ -444,7 +446,7 @@ const taste=b=>{const e=T.bottles[b.id]||{},f=Object.values(e.f||{}).flat(),i=M&
  if(e.rt)X.push(`Recipe: ${esc(e.rt)}`);
  return`<div class="taste"><h3>${i?'Why it’s here':'How it tastes'}</h3>${(X.length?X:['No tasting notes yet.']).map(x=>`<p>${x}</p>`).join('')}</div>`};
 const open=b=>{const d=$('dlg'),r=(a,c)=>`<dt>${a}</dt><dd>${c}</dd>`;
- d.innerHTML=`<button id="x" aria-label="Close">×</button><div class="spot on">${bottle(b)}</div><div class="in"><h2 id="dh">${esc(b.n)}</h2><p class="quip">“${quip(b)}”</p><dl>${b.s.map(s=>r(esc(s[0]),usd(s[1]))).join('')}${b.v!=null?r('Rating',`${b.r.toFixed(1)} from ${b.cr?b.cr+' critics':b.c+' reviews'}`)+r('Value',(b.v>0?'+':b.v<0?'−':'')+Math.abs(b.v).toFixed(1)+' points'):r('Rating',b.c?`${b.raw} from ${b.c} review${b.c==1?'':'s'}`:'No reviews yet')}${r('Bottle',esc(b.z)+(b.pf?`, ${b.pf} proof`:''))}</dl>${LEDGER&&HOME?'<button id="vouch"></button><p id="verr" role="alert"></p>':''}${taste(b)}<div class="act"><button class="btn" id="keep"></button>${b.v!=null?`<button class="btn green" id="duke">Start a fight</button>`:""}${/^https:\/\//.test(b.u||'')?`<a class="btn green" href="${esc(b.u)}" target="_blank" rel="noopener">See it at ${esc(b.s[0][0])}</a>`:''}</div><details class="fold"><summary>The fine print</summary><p>${b.note?esc(b.note)+'. ':''}${b.v==null&&b.c?'Too few reviews to rank it. ':''}${b.v!=null?'Ratings are out of 100. Value is how many points the rating sits above or below what’s typical for '+b.k.toLowerCase().replace('scotch','Scotch')+' at this price. '+(b.k=='Scotch'?'Scotch reviewers tend to favor smoky bottles. ':''):''}${b.cr?'Rating is from critics’ scores averaged by whiskyanalysis.com, put on the same scale as the other bottles. ':b.c?'Reviews are from the Reddit Whisky Network archive. ':''}${(e=>e?`Tasting notes from ${esc(e.join(' and '))}. `:'')(T.bottles[b.id]?.src)}Prices are from the stores’ websites. Shelf tags can differ.</p></details></div>`;
+ d.innerHTML=`<button id="x" aria-label="Close">×</button><div class="spot on">${bottle(b)}</div><div class="in"><h2 id="dh">${esc(b.n)}</h2><p class="quip">“${quip(b)}”</p><dl>${b.s.map(s=>r(esc(s[0]),usd(s[1]))).join('')}${b.v!=null?r('Rating',`${b.r.toFixed(1)} from ${b.cr?b.cr+' critics':b.c.toLocaleString('en-US')+' reviews'}`)+r('Value',(b.v>0?'+':b.v<0?'−':'')+Math.abs(b.v).toFixed(1)+' points'):r('Rating',b.c?`${b.raw} from ${b.c} review${b.c==1?'':'s'}`:'No reviews yet')}${r('Bottle',esc(b.z)+(b.pf?`, ${b.pf} proof`:''))}</dl>${LEDGER&&HOME?'<button id="vouch"></button><p id="verr" role="alert"></p>':''}${taste(b)}<div class="act"><button class="btn" id="keep"></button>${b.v!=null?`<button class="btn green" id="duke">Start a fight</button>`:""}${/^https:\/\//.test(b.u||'')?`<a class="btn green" href="${esc(b.u)}" target="_blank" rel="noopener">See it at ${esc(b.s[0][0])}</a>`:''}</div><details class="fold"><summary>The fine print</summary><p>${b.note?esc(b.note)+'. ':''}${b.v==null&&b.c?'Too few reviews to rank it. ':''}${b.v!=null?'Ratings are out of 100. Value is how many points the rating sits above or below what’s typical for '+b.k.toLowerCase().replace('scotch','Scotch')+' at this price. '+(b.k=='Scotch'?'Scotch reviewers tend to favor smoky bottles. ':''):''}${b.cr?'Rating is from critics’ scores averaged by whiskyanalysis.com, put on the same scale as the other bottles. ':b.a==2?'Rating is from an added set of ratings. ':b.a?'Rating combines Reddit Whisky Network reviews with an added set of ratings. ':b.c?'Reviews are from the Reddit Whisky Network archive. ':''}${(e=>e?`Tasting notes from ${esc(e.join(' and '))}. `:'')(T.bottles[b.id]?.src)}Prices are from the stores’ websites. Shelf tags can differ.</p></details></div>`;
  const k=()=>$('keep').textContent=mine.has(b.id)?'Take off my list':'Add to my list';k();if($('duke'))$('duke').onclick=()=>challenge(b);$('keep').onclick=()=>{mine.has(b.id)?mine.delete(b.id):mine.add(b.id);try{localStorage.setItem('mapacheList2',JSON.stringify([...mine]))}catch{}k();if(!$('pages').hidden)rows()};$('x').onclick=()=>d.close();if(!d.open)d.showModal();d.scrollTop=0;opened=b;if($('vouch')){strip();$('vouch').onclick=()=>stampOn(b.id)}};
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 
@@ -515,7 +517,7 @@ const openBook=async()=>{if(!LEDGER||!HOME||leaf&&Date.now()-leafAt<30000)return
 const typed=n=>'u:'+n.replace(/[^0-9A-Za-z\u00C0-\u024F '’.,&()\/%#!:-]/g,' ').replace(/\s+/g,' ').trim().replace(/^[^0-9A-Za-z\u00C0-\u024F]+/,'').slice(0,90).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim().slice(0,80);
 // the book as shown: every entry tied to today's bottles where possible, most marks first
 const entries=()=>{if(!leaf||!B.length)return[];const X=index(),M=new Map();
- for(const w of leaf.bottles){const k=X.by.has(w.i)?w.i:B.find(b=>flat(b.n)==flat(w.n))?.id||w.i,o=M.get(k);if(o){o.c+=w.c;o.m.push(...w.m);o.raw.push(w.i);o.t=Math.max(o.t,w.t)}else M.set(k,{id:k,b:X.by.get(k),n:w.n,s:w.s,p:w.p,c:w.c,m:[...w.m],raw:[w.i],t:w.t})}
+ for(const w of leaf.bottles){const k=X.by.has(w.i)?w.i:X.by.has(MOVED[w.i])?MOVED[w.i]:B.find(b=>flat(b.n)==flat(w.n))?.id||w.i,o=M.get(k);if(o){o.c+=w.c;o.m.push(...w.m);o.raw.push(w.i);o.t=Math.max(o.t,w.t)}else M.set(k,{id:k,b:X.by.get(k),n:w.n,s:w.s,p:w.p,c:w.c,m:[...w.m],raw:[w.i],t:w.t})}
  const L=[...M.values()].sort((a,b)=>b.c-a.c||b.t-a.t);for(const e of L){e.mine=e.raw.some(r=>me.v.includes(r));if(e.mine){const i=e.m.indexOf(me.m);if(i>=0)e.m.splice(i,1);e.m.unshift(me.m)}}return L};
 const many=n=>`${n} mark${n==1?'':'s'}`,marked=b=>LEDGER&&HOME?entries().find(e=>e.id==b.id):null;
 const pile=(m,c)=>`<span class="pile">${m.slice(0,3).map((x,i)=>stp(x,i?'':c)).reverse().join('')}</span>`;
@@ -917,7 +919,7 @@ requestAnimationFrame(loop);new ResizeObserver(fit).observe(cv);
 return{set,play,demo,settle,styleOf,STYLE,NAMES}})();
 
 // ---- the main event: two bottles, three rounds, and the winner stays on for the next challenger
-const R1=x=>Math.round(x*10)/10,sgn=x=>(R1(x)<0?'−':'+')+Math.abs(x).toFixed(1),some=(n,a)=>`${n} ${a}${n==1?'':'s'}`;
+const R1=x=>Math.round(x*10)/10,sgn=x=>(R1(x)<0?'−':'+')+Math.abs(x).toFixed(1),some=(n,a)=>`${n.toLocaleString("en-US")} ${a}${n==1?'':'s'}`;
 // each round: what is compared, how big a gap counts as a haymaker, how the numbers read, and what flies when it lands
 const RD=[{n:'Rating',v:b=>R1(b.r),full:12,big:b=>b.r.toFixed(1),sm:b=>b.cr?some(b.cr,'critic'):some(b.c,'review'),cry:'Round one! Who do folks like?',fly:'star'},
  {n:'Price',v:b=>-b.p,full:0,big:b=>usd(b.p),sm:b=>cheap(b)[0],cry:'Round two! Who’s easy on the wallet?',fly:'coin'},
@@ -997,7 +999,7 @@ const swap2=i=>{const d=$('dlg');d.innerHTML=`<button id="x" aria-label="Close">
 for(const i of[0,1])$('pug'+PUG[i]).onclick=$('nm'+PUG[i]).onclick=()=>/fight|last|show/.test(phase)||swap2(i);
 // who runs this truck, and how fresh the goods are
 $('info').onclick=()=>{const d=$('dlg'),S=[...new Set(B.flatMap(b=>b.s.map(s=>s[0])))].map(esc);
- d.innerHTML=`<button id="x" aria-label="Close">×</button><div id="about"><h2 id="dh">About</h2><p>Bandit don’t sell a drop. He just knows which Victoria stores have the good stuff cheap.</p><p>Prices and stock come from the websites of ${S.slice(0,-1).join(', ')} and ${S.at(-1)}. Shelf tags can differ.</p><p>Ratings come from the Reddit Whisky Network archive and whiskyanalysis.com.</p><p class="tiny">Updated ${pulled}. For folks 21 and up.</p></div>`;
+ d.innerHTML=`<button id="x" aria-label="Close">×</button><div id="about"><h2 id="dh">About</h2><p>Bandit don’t sell a drop. He just knows which Victoria stores have the good stuff cheap.</p><p>Prices and stock come from the websites of ${S.slice(0,-1).join(', ')} and ${S.at(-1)}. Shelf tags can differ.</p><p>Ratings combine Reddit Whisky Network reviews with an added set of ratings.</p><p class="tiny">Updated ${pulled}. For folks 21 and up.</p></div>`;
  $('x').onclick=()=>d.close();d.showModal()};
 const challenge=b=>{const L=rated().filter(x=>x.k==b.k&&x!=b&&clan(x)!=clan(b)).sort((x,y)=>Math.abs(x.p-b.p)-Math.abs(y.p-b.p)).slice(0,6);duel=[b,L[hash(b.id+Date.now())%L.length]];champ=null;out.clear();phase='';weight=kindOf='';for(const x of $('card').querySelectorAll('[data-w],[data-kd]'))x.setAttribute('aria-pressed',!(x.dataset.w||x.dataset.kd));$('dlg').close();if(page=='fight'){corner();sing('say4','Who ya got?')}else{location.hash='fight'}};
 const enter=()=>{if(!duel[0])return draw();if(phase!='after')corner();sing('say4','Who ya got?')};
@@ -1020,5 +1022,5 @@ if(!inside){document.body.classList.add('shut');const bar=()=>{DOOR.showModal();
  $('no21').onclick=()=>{$('peep').classList.remove('open');$('ans').style.visibility='hidden';sing('ask21','Scram, kid. Come back when yer legal.')};
  $('yes21').onclick=async()=>{inside=true;try{localStorage.setItem('bandit21','1')}catch{}document.body.classList.remove('shut');await iris(DOOR,1,'50%','42%');DOOR.close();if(page=='road'){iris($('road'),0,'62%','60%');sing('say1',pats[pat%pats.length])}}}
 addEventListener('hashchange',show);show();
-Promise.all(['bottles.json','flavors.json'].map(f=>fetch(f).then(r=>r.json())).concat(document.fonts.load('100px Caprasimo').catch(()=>0))).then(([d,t])=>{B=d.bottles;T=t;const[y,m]=d.pulled.split('-').map(Number);pulled=new Date(y,m-1).toLocaleDateString('en-US',{month:'long',year:'numeric'});if(page!='road'){now='';show()}}).catch(()=>{$('tag').innerHTML='<b>The truck won’t open</b><small>Reload the page to try again.</small>'});
+Promise.all(['bottles.json','flavors.json'].map(f=>fetch(f).then(r=>r.json())).concat(document.fonts.load('100px Caprasimo').catch(()=>0))).then(([d,t])=>{B=d.bottles;T=t;MOVED=d.moved||{};mine=new Set([...mine].map(i=>MOVED[i]||i));const[y,m]=d.pulled.split('-').map(Number);pulled=new Date(y,m-1).toLocaleDateString('en-US',{month:'long',year:'numeric'});if(page!='road'){now='';show()}}).catch(()=>{$('tag').innerHTML='<b>The truck won’t open</b><small>Reload the page to try again.</small>'});
 }</script></body></html>
